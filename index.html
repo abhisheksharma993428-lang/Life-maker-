@@ -1011,10 +1011,13 @@ body.d6 .sy-steps pre{background:rgba(255,255,255,.07)}
   font-size:12px;cursor:pointer;flex-shrink:0;line-height:1}
 .sg-empty{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:18px;text-align:center;
   font-size:11.5px;color:var(--muted);line-height:1.5}
-.sg-chips{display:flex;gap:6px;overflow-x:auto;padding:0 0 9px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.sg-chips{display:flex;gap:6px;overflow-x:auto;padding:0 0 9px;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .sg-chips::-webkit-scrollbar{display:none}
 .sg-ch{flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 12px;
-  font:inherit;font-size:11px;font-weight:800;color:var(--soft);cursor:pointer;white-space:nowrap}
+  font:inherit;font-size:11px;font-weight:800;color:var(--soft);cursor:pointer;white-space:nowrap;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.sg-chedit{background:#F5F1E9;border-style:solid;color:var(--soft);padding:7px 11px;font-size:12px}
 .sg-ch.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .sg-chadd{border-style:dashed;color:var(--muted)}
 .sg-subline{display:flex;align-items:center;gap:6px;margin-top:3px;flex-wrap:wrap}
@@ -1035,6 +1038,8 @@ body.d6 .sy-steps pre{background:rgba(255,255,255,.07)}
   color:var(--muted);padding:8px;cursor:pointer}
 .sg-sh-del{color:var(--red);border-color:rgba(176,58,46,.35);background:rgba(176,58,46,.06)}
 .sg-sh-sub{font-size:9.5px;color:var(--muted);line-height:1.5;margin:2px 0 6px;padding:0 2px}
+.sg-sh-cnt{margin-left:auto;font-size:9.5px;font-weight:800;color:var(--muted);background:#EFEADE;border-radius:99px;padding:2px 7px}
+.sg-sh-o{display:flex;align-items:center;gap:8px}
 body.d6 .sg-sh-del{background:rgba(176,58,46,.12);border-color:rgba(176,58,46,.4);color:#F08A7C}
 .sg-sh-in{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:13px;
   color:var(--ink);background:#FDFCF9;outline:none}
@@ -1632,7 +1637,7 @@ body.d6 .sg-bar{background:#26344B}
 
     <div class="sec" style="margin-top:18px">MERI PLAYLIST <span class="sg-cnt" id="sgCount">0</span></div>
     <div class="sg-chips" id="sgChips"></div>
-    <div class="sg-plhint" id="sgPlHint" style="display:none">Chip pe <b>der tak dabao</b> = playlist delete. Gaana kisi bhi playlist me daalne ke liye uske naam ke neeche wala <b>tag</b> dabao.</div>
+    <div class="sg-plhint" id="sgPlHint" style="display:none"><b>&#9998;</b> button se playlist ka <b>naam badlo / delete</b> karo. Gaana kisi bhi playlist me daalne ke liye uske naam ke neeche wala <b>tag</b> dabao.</div>
     <div id="sgList"></div>
     <div class="sg-note"><b>Bina video sunna hai?</b> &mdash; <b>Phone ki file</b> wala option best hai (offline + puri app me chalta hai, screen band ho to bhi). Dusra tarika: kisi bhi site ka <b>direct .mp3 link</b> daalo &mdash; wo bhi bina video app ke andar chalega.<br><br>YouTube wale gaane app ke andar chalte hain, par usme chhoti video dikhegi &mdash; Google video chhupane ki permission nahi deta. Jo gaane roz sunne hain, unki <b>file</b> daal lo &mdash; ek baar ka kaam, phir hamesha offline.</div>
   </section>
@@ -3923,6 +3928,7 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
       return '<button class="sg-ch' + (S.filter === p.id ? ' on' : '') + '" data-pl="' + p.id + '">' + esc(p.name) + '</button>';
     }).join('');
     h += '<button class="sg-ch sg-chadd" id="sgPlNew">+ Naya</button>';
+    if (P.length) h += '<button class="sg-ch sg-chedit" id="sgPlEdit">&#9998; Edit</button>';
     el('sgChips').innerHTML = h;
     T.querySelectorAll('#sgChips .sg-ch[data-pl]').forEach(function (b) {
       var tmr = null;
@@ -3938,6 +3944,8 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
     });
     var nb = el('sgPlNew');
     if (nb) nb.onclick = newPl;
+    var eb = el('sgPlEdit');
+    if (eb) eb.onclick = plList;
   }
 
   function sheetHost(html) {
@@ -3951,6 +3959,27 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
     var x = host.querySelector('[data-close]');
     if (x) x.onclick = function () { host.remove(); };
     return host;
+  }
+
+  function plList() {
+    var P = pls();
+    var html = '<div class="sg-sh-bg" id="sgShBg"><div class="sg-sh">' +
+      '<div class="sg-sh-t">Playlist manage karo</div>';
+    if (!P.length) html += '<div class="sg-sh-sub">Abhi koi playlist nahi \u2014 + Naya dabao.</div>';
+    P.forEach(function (p) {
+      var n = 0, L = all();
+      for (var i = 0; i < L.length; i++) if (L[i].pl === p.id) n++;
+      html += '<button class="sg-sh-o" data-mg="' + p.id + '">' + esc(p.name) +
+        '<span class="sg-sh-cnt">' + n + '</span></button>';
+    });
+    html += '<button class="sg-sh-o sg-sh-new" data-new="1">+ Naya playlist</button>' +
+      '<button class="sg-sh-x" data-close="1">Band karo</button></div></div>';
+    var host = sheetHost(html);
+    host.querySelectorAll('[data-mg]').forEach(function (b) {
+      b.onclick = function () { host.remove(); plManage(b.dataset.mg); };
+    });
+    var nw = host.querySelector('[data-new]');
+    if (nw) nw.onclick = function () { host.remove(); newPl(); };
   }
 
   function plManage(id) {
@@ -4326,6 +4355,17 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
   }
 
   /* ---------- wiring ---------- */
+  document.addEventListener('contextmenu', function (e) {
+    var t = e.target;
+    if (t && t.closest && t.closest('#sgChips, #sgList, .sg-player')) e.preventDefault();
+  });
+  try {
+    T.addEventListener('selectstart', function (e) {
+      var t = e.target;
+      if (t && t.closest && t.closest('#sgChips')) e.preventDefault();
+    });
+  } catch (e) {}
+
   el('sgFileBtn').onclick = function () { el('sgFile').click(); };
   el('sgFile').onchange = function () {
     if (this.files && this.files.length) addFiles(this.files);
