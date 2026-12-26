@@ -1020,6 +1020,24 @@ body.d6 .sy-steps pre{background:rgba(255,255,255,.07)}
 .sg-chedit{background:#F5F1E9;border-style:solid;color:var(--soft);padding:7px 11px;font-size:12px}
 .sg-ch.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .sg-chadd{border-style:dashed;color:var(--muted)}
+.sg-playall{display:flex;gap:7px;margin:1px 0 10px}
+.sg-pa{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:#fff;
+  border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;font-size:11.5px;
+  font-weight:800;color:var(--soft);cursor:pointer;-webkit-user-select:none;user-select:none}
+.sg-pa.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sg-pa.on{background:rgba(201,162,39,.18);border-color:var(--gold);color:#8a6b16}
+.sg-pa:active{transform:translateY(1px)}
+.sg-upnext{font-size:10px;font-weight:700;color:var(--muted);margin:8px 0 0;padding:0 2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sg-upnext b{color:var(--soft)}
+#sgLoop{position:relative}
+.sg-one{position:absolute;top:2px;right:4px;font-style:normal;font-size:8px;font-weight:900;
+  line-height:1;color:#8a6b16}
+body.d6 .sg-pa{background:#111B29;border-color:#22304A;color:#C9D6E6}
+body.d6 .sg-pa.pri{background:var(--gold);color:#20180a;border-color:var(--gold)}
+body.d6 .sg-pa.on{background:rgba(201,162,39,.2);border-color:var(--gold);color:#F0D79B}
+body.d6 .sg-upnext{color:#8AA0BD}
+body.d6 .sg-upnext b{color:#DCE7F5}
 .sg-subline{display:flex;align-items:center;gap:6px;margin-top:3px;flex-wrap:wrap}
 .sg-pltag{background:#F5F1E9;border:1px solid var(--line);border-radius:99px;padding:2px 8px;font:inherit;
   font-size:8.5px;font-weight:800;letter-spacing:.4px;color:var(--soft);cursor:pointer;text-transform:uppercase;max-width:150px;
@@ -1040,6 +1058,18 @@ body.d6 .sy-steps pre{background:rgba(255,255,255,.07)}
 .sg-sh-sub{font-size:9.5px;color:var(--muted);line-height:1.5;margin:2px 0 6px;padding:0 2px}
 .sg-sh-cnt{margin-left:auto;font-size:9.5px;font-weight:800;color:var(--muted);background:#EFEADE;border-radius:99px;padding:2px 7px}
 .sg-sh-o{display:flex;align-items:center;gap:8px}
+.sg-ord{display:flex;align-items:center;gap:7px;background:#F7F4ED;border:1px solid var(--line);
+  border-radius:10px;padding:6px 7px;margin-bottom:6px}
+.sg-ord-n{font-size:9.5px;font-weight:800;color:var(--muted);min-width:15px;text-align:center;flex:none}
+.sg-ord-nm{flex:1;min-width:0;font-size:11.5px;font-weight:700;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sg-mv{width:34px;height:32px;flex:none;border:1px solid var(--line);background:#fff;border-radius:8px;
+  font:inherit;font-size:10px;color:var(--soft);cursor:pointer;line-height:1;padding:0}
+.sg-mv:disabled{opacity:.25;cursor:default}
+.sg-mv:active{background:rgba(201,162,39,.18);border-color:var(--gold)}
+body.d6 .sg-ord{background:#16233A;border-color:#26344B}
+body.d6 .sg-ord-nm{color:#EAF0F8}
+body.d6 .sg-mv{background:#0E1826;border-color:#26344B;color:#C9D6E8}
 body.d6 .sg-sh-del{background:rgba(176,58,46,.12);border-color:rgba(176,58,46,.4);color:#F08A7C}
 .sg-sh-in{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:13px;
   color:var(--ink);background:#FDFCF9;outline:none}
@@ -1617,6 +1647,7 @@ body.d6 .sg-bar{background:#26344B}
         <button class="sg-b" id="sgNext" aria-label="agla"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M6 5v14l11-7z"/><rect x="17.6" y="5" width="2.4" height="14" rx=".6"/></svg></button>
         <button class="sg-b sg-sm" id="sgLoop" aria-label="loop"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M7 7h9.2l-2-2 1.4-1.4L20 8l-3.4 3.4L15.2 10l2-2H7.6v3.6H5V6.4h2z"/><path d="M17 17H7.8l2 2-1.4 1.4L5 16l3.4-3.4L9.8 14l-2 2h9.6v-3.6H19v5.6h-2z"/></svg></button>
       </div>
+      <div class="sg-upnext" id="sgUpNext"></div>
       <div class="sg-hint" id="sgHint">Playlist khaali hai &mdash; neeche se pehla gaana add karo.</div>
     </div>
 
@@ -1637,7 +1668,11 @@ body.d6 .sg-bar{background:#26344B}
 
     <div class="sec" style="margin-top:18px">MERI PLAYLIST <span class="sg-cnt" id="sgCount">0</span></div>
     <div class="sg-chips" id="sgChips"></div>
-    <div class="sg-plhint" id="sgPlHint" style="display:none"><b>&#9998;</b> button se playlist ka <b>naam badlo / delete</b> karo. Gaana kisi bhi playlist me daalne ke liye uske naam ke neeche wala <b>tag</b> dabao.</div>
+    <div class="sg-playall">
+      <button class="sg-pa pri" id="sgPlayAll"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Play all</button>
+      <button class="sg-pa" id="sgShuf"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M10.59 9.17 5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg>Shuffle</button>
+    </div>
+    <div class="sg-plhint" id="sgPlHint" style="display:none"><b>&#9998; Edit</b> se gaane ka <b>order (upar&#8597;neeche)</b>, playlist ka <b>naam</b> aur <b>delete</b> — teeno wahin. Gaana khatam → <b>agla khud chalega</b>, usi order me. Gaana kisi bhi playlist me daalne ke liye uske naam ke neeche wala <b>tag</b> dabao.</div>
     <div id="sgList"></div>
     <div class="sg-note"><b>Bina video sunna hai?</b> &mdash; <b>Phone ki file</b> wala option best hai (offline + puri app me chalta hai, screen band ho to bhi). Dusra tarika: kisi bhi site ka <b>direct .mp3 link</b> daalo &mdash; wo bhi bina video app ke andar chalega.<br><br>YouTube wale gaane app ke andar chalte hain, par usme chhoti video dikhegi &mdash; Google video chhupane ki permission nahi deta. Jo gaane roz sunne hain, unki <b>file</b> daal lo &mdash; ek baar ka kaam, phir hamesha offline.</div>
   </section>
@@ -3802,7 +3837,7 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
   var T = document.getElementById('s-song');
   if (!T) return;
   var KF = 'jeebro_songs_files_v1', KL = 'jeebro_songs_links_v1', KP = 'jeebro_songs_pls_v1';
-  var S = { i: -1, url: null, ready: false, mode: '', loop: false, filter: '' };
+  var S = { i: -1, url: null, ready: false, mode: '', loop: 0, filter: '', shuf: false, sq: null, pre: null, cur: '' };
   var YT_P = null, YT_TIMER = null, YT_TRY = null;
 
   function esc(v) {
@@ -3820,7 +3855,8 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
     pauseS: '<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><rect x="7" y="5" width="3.4" height="14" rx=".7"/><rect x="13.6" y="5" width="3.4" height="14" rx=".7"/></svg>',
     playB: '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M7.5 4.6v14.8L20 12z"/></svg>',
     pauseB: '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><rect x="6.5" y="4.5" width="4" height="15" rx=".9"/><rect x="13.5" y="4.5" width="4" height="15" rx=".9"/></svg>',
-    trash: '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M9 3h6l.8 2H20v1.8H4V5h4.2zM6.2 8h11.6l-.9 12.2a1.4 1.4 0 0 1-1.4 1.3H8.5a1.4 1.4 0 0 1-1.4-1.3z"/></svg>'
+    trash: '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M9 3h6l.8 2H20v1.8H4V5h4.2zM6.2 8h11.6l-.9 12.2a1.4 1.4 0 0 1-1.4 1.3H8.5a1.4 1.4 0 0 1-1.4-1.3z"/></svg>',
+    loop: '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M7 7h9.2l-2-2 1.4-1.4L20 8l-3.4 3.4L15.2 10l2-2H7.6v3.6H5V6.4h2z"/><path d="M17 17H7.8l2 2-1.4 1.4L5 16l3.4-3.4L9.8 14l-2 2h9.6v-3.6H19v5.6h-2z"/></svg>'
   };
 
   /* ---------- link type ---------- */
@@ -3905,10 +3941,139 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
     for (var i = 0; i < P.length; i++) if (P[i].id === id) return P[i].name;
     return '';
   }
-  function view() {
+  function ensureOrd() {
+    var f = files(), l = links(), i, mx = -1, ch = 0;
+    function scan(a) { for (var k = 0; k < a.length; k++) if (typeof a[k].ord === 'number' && a[k].ord > mx) mx = a[k].ord; }
+    scan(f); scan(l);
+    for (i = 0; i < f.length; i++) if (typeof f[i].ord !== 'number') { f[i].ord = ++mx; ch = 1; }
+    for (i = 0; i < l.length; i++) if (typeof l[i].ord !== 'number') { l[i].ord = ++mx; ch = 1; }
+    if (ch) { lsSet(KF, f); lsSet(KL, l); }
+  }
+  function setOrd(id, v) {
+    var f = files(), i, l;
+    for (i = 0; i < f.length; i++) if (f[i].id === id) { f[i].ord = v; lsSet(KF, f); return 1; }
+    l = links();
+    for (i = 0; i < l.length; i++) if (l[i].id === id) { l[i].ord = v; lsSet(KL, l); return 1; }
+    return 0;
+  }
+  function listFor(pl) {
+    ensureOrd();
     var L = all();
-    if (!S.filter) return L;
-    return L.filter(function (x) { return x.pl === S.filter; });
+    if (pl) L = L.filter(function (x) { return x.pl === pl; });
+    return L.map(function (x, i) { return { x: x, i: i }; }).sort(function (a, b) {
+      var ao = typeof a.x.ord === 'number' ? a.x.ord : 1e12 + a.i;
+      var bo = typeof b.x.ord === 'number' ? b.x.ord : 1e12 + b.i;
+      return ao - bo;
+    }).map(function (o) { return o.x; });
+  }
+  function view() { return listFor(S.filter); }
+  function plIds() { return view().map(function (x) { return x.id; }); }
+  function idxOfId(id) {
+    var L = view();
+    for (var i = 0; i < L.length; i++) if (L[i].id === id) return i;
+    return -1;
+  }
+  function shufQueue(regen) {
+    var ids = plIds(), q = S.sq, ok = !regen && q && q.length === ids.length, i;
+    if (ok) for (i = 0; i < ids.length; i++) if (q.indexOf(ids[i]) < 0) { ok = false; break; }
+    if (!ok) {
+      q = ids.slice();
+      for (i = q.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = q[i]; q[i] = q[j]; q[j] = t; }
+      S.sq = q;
+    }
+    return q;
+  }
+  /* agla gaana kya hai (shuffle / order dono me) */
+  function nextInfo() {
+    var L = view();
+    if (!L.length) return null;
+    if (S.shuf) {
+      var q = shufQueue(0);
+      var cur = (S.i >= 0 && L[S.i]) ? L[S.i].id : '';
+      var p = cur ? q.indexOf(cur) : -1;
+      var nid = p < 0 ? q[0] : (p < q.length - 1 ? q[p + 1] : '');
+      if (!nid) return null;
+      var k = idxOfId(nid);
+      return k >= 0 ? { i: k, x: L[k] } : null;
+    }
+    if (S.i < 0) return { i: 0, x: L[0] };
+    if (S.i < L.length - 1) return { i: S.i + 1, x: L[S.i + 1] };
+    return null;
+  }
+  function playAll() {
+    var L = view();
+    if (!L.length) { hint('Pehle gaana add karo \u2014 upar se Phone ki file ya Link.'); return; }
+    if (S.shuf) {
+      var q = shufQueue(1), i = idxOfId(q[0]);
+      hint('Shuffle ON \u2014 ' + q.length + ' gaane random order me chalenge.');
+      play(i < 0 ? 0 : i);
+    } else {
+      hint('Play all \u2014 pehle gaane se shuru, phir apne aap agla.');
+      play(0);
+    }
+  }
+  function syncShuf() { var b = el('sgShuf'); if (b) b.classList.toggle('on', !!S.shuf); }
+  function toggleShuf() {
+    S.shuf = !S.shuf;
+    if (S.shuf) {
+      shufQueue(1);
+      var L = view(), cid = (S.i >= 0 && L[S.i]) ? L[S.i].id : '';
+      if (cid) S.sq = [cid].concat(S.sq.filter(function (x) { return x !== cid; }));
+    } else S.sq = null;
+    syncShuf();
+    hint(S.shuf ? 'Shuffle ON \u2014 agla gaana random (repeat nahi hoga).' : 'Shuffle OFF \u2014 tumhara order wahi, jaisa set kiya hai.');
+    render();
+  }
+  function syncLoop() {
+    var b = el('sgLoop'); if (!b) return;
+    b.classList.toggle('on', S.loop > 0);
+    b.title = S.loop === 0 ? 'Loop off' : (S.loop === 1 ? 'Repeat one' : 'Repeat all');
+    b.innerHTML = ICO.loop + (S.loop === 1 ? '<i class="sg-one">1</i>' : '');
+  }
+  /* agla file pehle se memory me le lo -> gaane ke beech gap na ho */
+  function preNext() {
+    S.pre = null;
+    var nx = nextInfo();
+    if (!nx || nx.x.kind !== 'file') return;
+    var id = nx.x.id;
+    txGet(id).then(function (blob) {
+      if (!blob) return;
+      S.pre = { id: id, blob: blob };
+      try { if (window.__sg) window.__sg.pre = id; } catch (e) {}
+    }).catch(function () {});
+  }
+  function moveSong(id, dir, pl) {
+    var L = listFor(pl), idx = -1, i;
+    for (i = 0; i < L.length; i++) if (L[i].id === id) idx = i;
+    if (idx < 0) return;
+    var j = idx + dir;
+    if (j < 0 || j >= L.length) return;
+    var ao = L[idx].ord, bo = L[j].ord;
+    setOrd(L[idx].id, bo); setOrd(L[j].id, ao);
+    if (S.filter !== (pl || '')) S.filter = pl || '';
+    render();
+    var host = document.getElementById('sgSheetHost');
+    if (host) host.remove();
+    orderSheet(pl);
+    hint('Order save ho gaya.');
+  }
+  function orderSheet(pl) {
+    var L = listFor(pl);
+    var title = pl ? plName(pl) : 'SAB (saare gaane)';
+    var h = '<div class="sg-sh-bg" id="sgShBg"><div class="sg-sh">' +
+      '<div class="sg-sh-t">Order: ' + esc(title) + '</div>';
+    if (!L.length) h += '<div class="sg-sh-sub">Isme abhi koi gaana nahi hai.</div>';
+    L.forEach(function (x, i) {
+      h += '<div class="sg-ord"><span class="sg-ord-n">' + (i + 1) + '</span>' +
+        '<span class="sg-ord-nm">' + esc(x.name) + '</span>' +
+        '<button class="sg-mv" data-up="' + esc(x.id) + '"' + (i === 0 ? ' disabled' : '') + ' aria-label="upar">&#9650;</button>' +
+        '<button class="sg-mv" data-dn="' + esc(x.id) + '"' + (i === L.length - 1 ? ' disabled' : '') + ' aria-label="neeche">&#9660;</button></div>';
+    });
+    h += '<div class="sg-sh-sub">&#9650; &#9660; dabao \u2014 order turant save hota hai. Main list isi order me rahegi.</div>' +
+      '<button class="sg-sh-x" data-close="1">Ho gaya</button></div></div>';
+    var host = sheetHost(h);
+    host.querySelectorAll('[data-up]').forEach(function (b) { b.onclick = function () { moveSong(b.dataset.up, -1, pl); }; });
+    host.querySelectorAll('[data-dn]').forEach(function (b) { b.onclick = function () { moveSong(b.dataset.dn, 1, pl); }; });
   }
   function saveDur(id, dur) {
     var f = files();
@@ -3963,8 +4128,10 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
 
   function plList() {
     var P = pls();
+    var cur = S.filter ? plName(S.filter) : 'SAB';
     var html = '<div class="sg-sh-bg" id="sgShBg"><div class="sg-sh">' +
-      '<div class="sg-sh-t">Playlist manage karo</div>';
+      '<div class="sg-sh-t">Playlist manage karo</div>' +
+      (all().length > 1 ? '<button class="sg-sh-o" data-curord="1"><span>&#8597;</span> Gaane ka order \u2014 ' + esc(cur) + '</button>' : '');
     if (!P.length) html += '<div class="sg-sh-sub">Abhi koi playlist nahi \u2014 + Naya dabao.</div>';
     P.forEach(function (p) {
       var n = 0, L = all();
@@ -3980,19 +4147,23 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
     });
     var nw = host.querySelector('[data-new]');
     if (nw) nw.onclick = function () { host.remove(); newPl(); };
+    var co = host.querySelector('[data-curord]');
+    if (co) co.onclick = function () { host.remove(); orderSheet(S.filter); };
   }
 
   function plManage(id) {
     var p = null, P = pls();
     for (var i = 0; i < P.length; i++) if (P[i].id === id) p = P[i];
     if (!p) return;
-    var n = view().length;
+    var n = listFor(id).length;
     var host = sheetHost('<div class="sg-sh-bg" id="sgShBg"><div class="sg-sh">' +
       '<div class="sg-sh-t">Playlist: ' + esc(p.name) + '</div>' +
+      '<button class="sg-sh-o" data-ord="1">&#8597; Order badlo (upar / neeche)</button>' +
       '<button class="sg-sh-o" data-ren="1">&#9998; Naam badlo (rename)</button>' +
       '<button class="sg-sh-o sg-sh-del" data-del="1">&#128465; Playlist delete karo</button>' +
       '<div class="sg-sh-sub">' + (n ? (n + ' gaana isme hain — delete pe gaane nahi jayenge, SAB me aa jayenge.') : 'Ye playlist khaali hai.') + '</div>' +
       '<button class="sg-sh-x" data-close="1">Band karo</button></div></div>');
+    host.querySelector('[data-ord]').onclick = function () { host.remove(); orderSheet(id); };
     host.querySelector('[data-ren]').onclick = function () { host.remove(); plRename(id); };
     host.querySelector('[data-del]').onclick = function () {
       host.remove();
@@ -4104,9 +4275,15 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
 
   function render() {
     chips();
+    syncShuf(); syncLoop();
     var ph = el('sgPlHint');
     if (ph) ph.style.display = pls().length ? 'block' : 'none';
     var L = view(), TOT = all().length;
+    if (S.cur) {
+      var _k = -1;
+      for (var _q = 0; _q < L.length; _q++) if (L[_q].id === S.cur) { _k = _q; break; }
+      S.i = _k;
+    }
     el('sgCount').textContent = TOT ? (S.filter ? (L.length + ' / ' + TOT + ' GAANA') : (TOT + ' GAANA')) : '';
     if (!L.length) {
       el('sgList').innerHTML = '<div class="sg-empty">' + (S.filter
@@ -4114,6 +4291,14 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
         : 'Abhi koi gaana nahi hai.<br>Upar se <b>Phone ki file</b> ya <b>Link</b> add karo &mdash; bas ek baar.') + '</div>';
       return;
     }
+    var un = el('sgUpNext');
+    if (un) {
+      var _nx = null;
+      try { _nx = nextInfo(); } catch (e) {}
+      un.innerHTML = _nx ? ('Agla: <b>' + esc(_nx.x.name) + '</b>' + (S.shuf ? ' &middot; shuffle' : ''))
+        : (L.length ? 'Agla: &mdash; playlist ka aakhri gaana' : '');
+    }
+    try { window.__sg = { shuf: !!S.shuf, pre: S.pre ? S.pre.id : '', loop: S.loop, cur: S.cur || '', sq: (S.sq || []).slice(0, 12) }; } catch (e) {}
     el('sgList').innerHTML = L.map(function (x, i) {
       var playing = (i === S.i) && ((S.mode === 'yt' && YT_P && YT_P.getPlayerState && YT_P.getPlayerState() === 1) || (S.mode !== 'yt' && S.ready && !A.paused));
       return '<div class="sg-row' + (i === S.i ? ' act' : '') + '" data-i="' + i + '">' +
@@ -4234,8 +4419,8 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
               else if (st === 2) { el('sgPlay').innerHTML = ICO.playB; hint('Ruk gaya.'); }
               else if (st === 0) {
                 if (YT_TIMER) { clearInterval(YT_TIMER); YT_TIMER = null; }
-                if (S.loop) { try { e.target.seekTo(0); e.target.playVideo(); } catch (x) {} }
-                else step(1);
+                if (S.loop === 1) { try { e.target.seekTo(0); e.target.playVideo(); } catch (x) {} }
+                else autoNext();
               }
               render();
             }
@@ -4264,7 +4449,7 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
     var L = view();
     if (!L[i]) return;
     var x = L[i];
-    S.i = i;
+    S.i = i; S.cur = x.id;
 
     if (x.kind === 'yt') { ytPlay(ytId(x.url), x.name); render(); return; }
 
@@ -4293,9 +4478,14 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
         hint('Play nahi hua \u2014 ek baar phir play dabao.');
       });
       render();
+      preNext();
     }
     if (S.mode === 'audio') { hint('Load ho raha hai\u2026'); go(x.url, false); return; }
 
+    if (S.pre && S.pre.id === x.id && S.pre.blob) {
+      var pb = S.pre.blob; S.pre = null;
+      go(pb, true); return;
+    }
     hint('Load ho raha hai\u2026');
     txGet(x.id).then(function (blob) {
       if (!blob) { hint('File phone me nahi mili \u2014 dobara add karo.'); return; }
@@ -4310,15 +4500,51 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
       return;
     }
     if (!S.ready) { if (S.i >= 0) play(S.i); return; }
-    if (A.paused) { A.play().catch(function () {}); } else { A.pause(); }
+    if (A.paused) {
+      try { if (A.ended || (A.duration && A.currentTime >= A.duration - 0.2)) A.currentTime = 0; } catch (e) {}
+      A.play().catch(function () {});
+    } else { A.pause(); }
   }
   function step(d) {
     var L = view();
     if (!L.length) return;
-    var n = S.i + d;
-    if (n < 0) n = L.length - 1;
-    if (n >= L.length) n = 0;
+    var n;
+    if (S.shuf && L.length > 1) {
+      var q = shufQueue(0);
+      var cur = (S.i >= 0 && L[S.i]) ? L[S.i].id : '';
+      var p = cur ? q.indexOf(cur) : -1;
+      if (p < 0) p = 0;
+      var k = p + d;
+      if (k < 0) k = q.length - 1;
+      if (k >= q.length) k = 0;
+      n = idxOfId(q[k]);
+      if (n < 0) n = 0;
+    } else {
+      n = S.i + d;
+      if (n < 0) n = L.length - 1;
+      if (n >= L.length) n = 0;
+    }
     play(n);
+  }
+
+  /* gaana khatam -> agla khud chale (jo order set kiya hai usi me) */
+  function autoNext() {
+    if (S.loop === 1) return 0;
+    var L = view();
+    if (!L.length) return 0;
+    var nx = nextInfo();
+    if (nx) { play(nx.i); return 1; }
+    if (S.loop === 2) {
+      if (S.shuf) { var q = shufQueue(1), i = idxOfId(q[0]); play(i < 0 ? 0 : i); }
+      else play(0);
+      hint('Repeat ALL \u2014 playlist phir se shuru.');
+      return 1;
+    }
+    try { el('sgFill').style.width = '100%'; } catch (e) {}
+    try { el('sgPlay').innerHTML = ICO.playB; } catch (e) {}
+    hint('Playlist khatam \u2014 aakhri gaana chal gaya. Pehle se shuru karna ho to Next dabao.');
+    render();
+    return 0;
   }
 
   /* ---------- add / delete ---------- */
@@ -4403,9 +4629,11 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
   el('sgPrev').onclick = function () { step(-1); };
   el('sgNext').onclick = function () { step(1); };
   el('sgLoop').onclick = function () {
-    S.loop = !S.loop; A.loop = S.loop;
-    this.classList.toggle('on', S.loop);
-    hint(S.loop ? 'Loop ON \u2014 yahi gaana baar baar.' : 'Loop OFF.');
+    S.loop = (S.loop + 1) % 3; A.loop = (S.loop === 1);
+    syncLoop();
+    hint(S.loop === 0 ? 'Loop OFF \u2014 aakhri gaane ke baad ruk jaayega.'
+      : (S.loop === 1 ? 'Repeat ONE \u2014 yahi gaana baar baar.'
+      : 'Repeat ALL \u2014 playlist khatam hote hi phir shuru.'));
   };
   el('sgBar').onclick = function (e) {
     var r = this.getBoundingClientRect();
@@ -4439,15 +4667,18 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
     render();
   });
   A.addEventListener('ended', function () {
-    if (S.loop) return;
-    var L = all();
-    if (S.i < L.length - 1) step(1);
-    else { el('sgFill').style.width = '100%'; el('sgPlay').innerHTML = ICO.playB; }
+    if (S.loop === 1) { try { A.currentTime = 0; A.play().catch(function () {}); } catch (e) {} return; }
+    autoNext();
   });
   A.addEventListener('error', function () {
     if (!S.ready) return;
     hint(S.mode === 'audio' ? 'Ye audio link nahi khula (site allow nahi karti) \u2014 file wala use karo.' : 'Ye file phone me nahi chali \u2014 dobara add karo.');
   });
+
+  var _pa = el('sgPlayAll'), _sh = el('sgShuf');
+  if (_pa) _pa.onclick = playAll;
+  if (_sh) _sh.onclick = toggleShuf;
+  syncShuf(); syncLoop();
 
   render();
 })();
