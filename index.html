@@ -759,6 +759,24 @@ body.d6 .rn-card{background:#0B1119;border-top:1px solid #22304A}
 .rn-card.rn-min>*:not(.rn-top){display:none}
 .rn-card.rn-min .rn-top{cursor:pointer}
 .rn-card.rn-min .rn-name{font-size:16px}
+.ex-vid{margin-left:auto;background:rgba(176,58,46,.08);border:1px solid rgba(176,58,46,.28);color:var(--red);
+  border-radius:8px;padding:4px 9px;font:inherit;font-size:9.5px;font-weight:800;letter-spacing:.4px;cursor:pointer;flex:0 0 auto}
+.ex-vid:active{transform:scale(.95)}
+body.d6 .ex-vid{background:rgba(212,162,74,.14);border-color:rgba(212,162,74,.4);color:#E8C86A}
+.rn-vid{background:rgba(201,162,39,.14);border:1px solid var(--gold);color:#8A6B12;border-radius:9px;
+  padding:6px 10px;font:inherit;font-size:10px;font-weight:800;cursor:pointer;flex:0 0 auto;margin-left:8px}
+.vd-bg{position:fixed;inset:0;z-index:10001;background:rgba(8,13,22,.86);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:14px;animation:fade .15s ease}
+.vd-card{width:100%;max-width:430px;background:#0B1119;border:1px solid #22304A;border-radius:16px;overflow:hidden}
+.vd-top{display:flex;align-items:center;gap:8px;padding:11px 12px}
+.vd-t{flex:1;font-size:12.5px;font-weight:800;color:#fff;letter-spacing:-.2px}
+.vd-x{background:rgba(255,255,255,.1);border:0;color:#fff;width:30px;height:30px;border-radius:9px;
+  font-size:15px;cursor:pointer;line-height:1}
+.vd-box{position:relative;aspect-ratio:9/16;max-height:74vh;background:#000}
+.vd-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vd-msg{padding:18px 14px;color:#B7C5D8;font-size:11.5px;text-align:center;line-height:1.6}
+.vd-msg a{display:inline-block;margin-top:10px;background:#fff;color:#0E1626;border-radius:9px;
+  padding:9px 14px;font-size:11.5px;font-weight:800;text-decoration:none}
 .rn-card.rn-min .rn-meta{opacity:.85}
 .rn-bg.on .rn-card{transform:none}
 .rn-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
@@ -1015,6 +1033,9 @@ body.d6 .sy-steps pre{background:rgba(255,255,255,.07)}
 .sg-sh-new{border-style:dashed;color:var(--muted)}
 .sg-sh-x{width:100%;background:transparent;border:0;font:inherit;font-size:11.5px;font-weight:800;
   color:var(--muted);padding:8px;cursor:pointer}
+.sg-sh-del{color:var(--red);border-color:rgba(176,58,46,.35);background:rgba(176,58,46,.06)}
+.sg-sh-sub{font-size:9.5px;color:var(--muted);line-height:1.5;margin:2px 0 6px;padding:0 2px}
+body.d6 .sg-sh-del{background:rgba(176,58,46,.12);border-color:rgba(176,58,46,.4);color:#F08A7C}
 .sg-sh-in{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:13px;
   color:var(--ink);background:#FDFCF9;outline:none}
 .sg-sh-in:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.14)}
@@ -1695,41 +1716,41 @@ const PROGRAM=[
 {id:"ua",day:"MONDAY",name:"UPPER A",sub:"Incline push + vertical pull",color:"#2E6FB7",sets:24,time:"~55 min",purpose:"Is din ka maksad: chest ko incline angle se, lat ko vertical pull se kharab karna. Teen bhaari compound pehle — yahin asli growth hoti hai. Baaki filling hai.",
  focus:["Incline press pe 3 sec neeche — chest mein stretch mehsoos hona chahiye.","Pull-up mein kohni se kheench, haath se nahi.","Lateral raise halka rahe — 12–20 reps.","Aakhri arm sets mein failure tak ja — bas wahi ek jagah."],
  ex:[
- {n:"Incline DB Press 30°",sr:"4 × 8-12",rest:"2 min",ty:"C",cues:["Bench 30° pe set kar. Zyada upright kar diya toh ye shoulder press ban jaata hai.","Kohni 45° tucked, wrist kohni ke upar. 3 sec neeche — chest mein stretch feel ho.","Dumbbell kandhe se neeche jaane de. Bounce mat kar, niche se push kar."]},
- {n:"Weighted Pull-Up / Lat Pulldown",sr:"4 × 6-10",rest:"2 min",ty:"C",cues:["Haath se nahi, kohni se kheench. Kohni ko jeb ki taraf le ja.","Chest upar, neeche poora hang (scapula relax), upar chin bar ke paas.","Jhoola mat. 2 sec neeche — negative control kar."]},
- {n:"Seated DB Shoulder Press",sr:"3 × 8-12",rest:"90s",ty:"C",cues:["Bench 75–80° — bilkul 90° upright nahi.","Kohni thoda andar aur aage. Kandha upar mat utha (shrug mat kar).","Neeche kohni 90° tak. Lockout pe elbow hard mat khol."]},
- {n:"Chest-Supported DB Row",sr:"3 × 8-12",rest:"90s",ty:"C",cues:["Chest pad pe chipki rahe — ye lower back ko bachata hai.","Kohni peeche jaaye, kandha upar mat utha.","Upar 1 sec squeeze — shoulder blades ko milao."]},
- {n:"Cable Lateral Raise",sr:"4 × 12-20",rest:"60s",ty:"I",cues:["Cable peeche se aaye — tension neeche bhi bani rahe.","Kohni lead kare, haath sirf hook hai. Kandha upar mat shrug kar.","2 sec neeche. Halka weight, zyada reps — side delt ko volume chahiye."]},
- {n:"Overhead Cable Tricep Ext",sr:"3 × 10-15",rest:"60s",ty:"I",cues:["Rassi sar ke peeche — ye LONG HEAD wala movement hai. Sabse bada head.","Kohni fixed rahe, sirf forearm chale. Kohni phail mat.","Poora lockout. Neeche 2 sec stretch — yahi growth deta hai."]},
- {n:"Incline DB Curl",sr:"3 × 10-15",rest:"60s",ty:"I",cues:["Bench 45° pe baith, baazu latakne de — LONG HEAD stretch.","Kohni hile nahi. Upar jaate waqt hatheli upar ghum (supinate).","Neeche poora chhod, 2–3 sec — tension mat chhod."]}]},
+ {n:"Incline DB Press 30°",sr:"4 × 8-12",vid:"8fXfwG4ftaQ",rest:"2 min",ty:"C",cues:["Bench 30° pe set kar. Zyada upright kar diya toh ye shoulder press ban jaata hai.","Kohni 45° tucked, wrist kohni ke upar. 3 sec neeche — chest mein stretch feel ho.","Dumbbell kandhe se neeche jaane de. Bounce mat kar, niche se push kar."]},
+ {n:"Weighted Pull-Up / Lat Pulldown",sr:"4 × 6-10",vid:"XxPnmbSBSZo",rest:"2 min",ty:"C",cues:["Haath se nahi, kohni se kheench. Kohni ko jeb ki taraf le ja.","Chest upar, neeche poora hang (scapula relax), upar chin bar ke paas.","Jhoola mat. 2 sec neeche — negative control kar."]},
+ {n:"Seated DB Shoulder Press",sr:"3 × 8-12",vid:"JmJzqda_0XQ",rest:"90s",ty:"C",cues:["Bench 75–80° — bilkul 90° upright nahi.","Kohni thoda andar aur aage. Kandha upar mat utha (shrug mat kar).","Neeche kohni 90° tak. Lockout pe elbow hard mat khol."]},
+ {n:"Chest-Supported DB Row",sr:"3 × 8-12",vid:"2ByilQ4NaAs",rest:"90s",ty:"C",cues:["Chest pad pe chipki rahe — ye lower back ko bachata hai.","Kohni peeche jaaye, kandha upar mat utha.","Upar 1 sec squeeze — shoulder blades ko milao."]},
+ {n:"Cable Lateral Raise",sr:"4 × 12-20",vid:"C4qPnCKdzWY",rest:"60s",ty:"I",cues:["Cable peeche se aaye — tension neeche bhi bani rahe.","Kohni lead kare, haath sirf hook hai. Kandha upar mat shrug kar.","2 sec neeche. Halka weight, zyada reps — side delt ko volume chahiye."]},
+ {n:"Overhead Cable Tricep Ext",sr:"3 × 10-15",vid:"YpQansy246A",rest:"60s",ty:"I",cues:["Rassi sar ke peeche — ye LONG HEAD wala movement hai. Sabse bada head.","Kohni fixed rahe, sirf forearm chale. Kohni phail mat.","Poora lockout. Neeche 2 sec stretch — yahi growth deta hai."]},
+ {n:"Incline DB Curl",sr:"3 × 10-15",vid:"rAx_tf13V5k",rest:"60s",ty:"I",cues:["Bench 45° pe baith, baazu latakne de — LONG HEAD stretch.","Kohni hile nahi. Upar jaate waqt hatheli upar ghum (supinate).","Neeche poora chhod, 2–3 sec — tension mat chhod."]}]},
 {id:"la",day:"TUESDAY",name:"LOWER A",sub:"Squat day — knee dominant",color:"#2E7D32",sets:16,time:"~45 min",purpose:"Is din ka maksad: quads ko heavy load, hamstrings ko knee-flexion. Squat 3 sets sirf — kyunki baaki leg press aur extension mein chala jaata hai.",
  focus:["Squat mein hip crease ghutne se neeche — full depth.","Leg press pe lockout pe ghutne poori tarah mat khol.","Calf raise pe neeche 2 sec stretch — bounce mat kar.","Squat pe RIR 2–3 — kabhi failure nahi."],
  ex:[
- {n:"Barbell Back Squat",sr:"3 × 5-8",rest:"3 min",ty:"N",cues:["Hip crease ghutne se neeche — full depth. Aadha squat = aadha result.","Bar upper back pe, core braced, bhaari set se pehle saans andar.","Ghutne bahar (toes ke direction). Heels zameen pe chipke.","RIR 2–3. Kabhi failure nahi — ye non-negotiable hai."]},
- {n:"Leg Press",sr:"3 × 10-15",rest:"2 min",ty:"C",cues:["Gehra neeche — ghutne chest tak aayein.","Lockout pe ghutne poori tarah mat khol — joint pe load aata hai.","Kamar pad pe chipki rahe. Neeche jaate waqt mat utha."]},
- {n:"Seated Leg Curl",sr:"3 × 10-15",rest:"60s",ty:"I",cues:["Hamstring ka knee-flexion kaam. 2 sec neeche.","Pad ko jhata mat — control se.","Poora range — aage poora straight."]},
- {n:"Standing Calf Raise",sr:"4 × 10-15",rest:"60s",ty:"I",cues:["GASTROCNEMIUS (bada calf) — khade hoke.","Neeche poora stretch 2 sec, upar 1 sec hold.","Bounce mat kar. Slow aur full range."]},
- {n:"Hanging Leg Raise",sr:"3 × 10-15",rest:"60s",ty:"A",cues:["Jhoola mat — core se control kar.","Ghutne mod ke (easier) ya straight (harder).","Neeche dheere chhod — ghutka mat."]}]},
+ {n:"Barbell Back Squat",sr:"3 × 5-8",vid:"9T_NHRerrBE",rest:"3 min",ty:"N",cues:["Hip crease ghutne se neeche — full depth. Aadha squat = aadha result.","Bar upper back pe, core braced, bhaari set se pehle saans andar.","Ghutne bahar (toes ke direction). Heels zameen pe chipke.","RIR 2–3. Kabhi failure nahi — ye non-negotiable hai."]},
+ {n:"Leg Press",sr:"3 × 10-15",vid:"RgcY8exR6Vk",rest:"2 min",ty:"C",cues:["Gehra neeche — ghutne chest tak aayein.","Lockout pe ghutne poori tarah mat khol — joint pe load aata hai.","Kamar pad pe chipki rahe. Neeche jaate waqt mat utha."]},
+ {n:"Seated Leg Curl",sr:"3 × 10-15",vid:"I78gPL0aHlA",rest:"60s",ty:"I",cues:["Hamstring ka knee-flexion kaam. 2 sec neeche.","Pad ko jhata mat — control se.","Poora range — aage poora straight."]},
+ {n:"Standing Calf Raise",sr:"4 × 10-15",vid:"9Q8IkDNkmIY",rest:"60s",ty:"I",cues:["GASTROCNEMIUS (bada calf) — khade hoke.","Neeche poora stretch 2 sec, upar 1 sec hold.","Bounce mat kar. Slow aur full range."]},
+ {n:"Hanging Leg Raise",sr:"3 × 10-15",vid:"y7TaMblGRmk",rest:"60s",ty:"A",cues:["Jhoola mat — core se control kar.","Ghutne mod ke (easier) ya straight (harder).","Neeche dheere chhod — ghutka mat."]}]},
 {id:"ub",day:"THURSDAY",name:"UPPER B",sub:"Flat push + horizontal pull + lat width",color:"#7B4FA8",sets:27,time:"~56 min",purpose:"Upper A se ALAG angle — isliye dono din same nahi lagte. Ye din rear delt + lateral head + brachialis ka hai. Baaki din ye chhoot jaate hain.",
  focus:["Flat press — upper A incline tha, yahan flat. Do angle = poora chest.","Face pull mat chhod — rear delt + shoulder health.","Hammer curl — brachialis, arm ko side se mota dikhata hai.","Pushdown pe rassi ko bahar khol — lateral head."],
  ex:[
- {n:"Lat Pulldown (neutral)",sr:"3 × 10-15",rest:"2 min",ty:"C",cues:["Neutral grip (hatheli aamne-saamne) — alag angle, lat pe zyada.","Bar chest ke upar tak la. Peeche mat kheench.","Kohni jeb tak. 2 sec neeche."]},
- {n:"Flat DB Press / Bench",sr:"4 × 8-12",rest:"2 min",ty:"C",cues:["Upper A incline tha — yahan flat. Do angle = poora chest.","Kohni 45–60°. Bar/dumbbell chest ke lower part pe aaye.","3 sec neeche. Shoulder se zyada neeche mat ja."]},
- {n:"Seated Cable Row",sr:"3 × 10-15",rest:"90s",ty:"C",cues:["Torso still rahe — jhoola mat. Sirf arms aur blades chalein.","Kohni kandhe se peeche jaaye. Upar 1 sec squeeze.","Neeche stretch — blades aage jaane de."]},
- {n:"Cable Fly / Pec Deck",sr:"3 × 12-15",rest:"60s",ty:"I",cues:["Bahar jaate waqt POORA stretch — chest khiche.","Andar aake 1 sec squeeze. Kohni thoda moda rahe.","Halka weight. Stretch > weight."]},
- {n:"Face Pull",sr:"4 × 15-20",rest:"60s",ty:"I",cues:["Rassi aankhon ki level pe. Rear delt + shoulder health — ye mat chhod.","Kohni upar, haath bahar — double-bicep pose jaisa.","Har rep 1 sec hold. Halka hi rahe, 15–20 reps."]},
- {n:"Lean-Away Cable Lateral Raise",sr:"4 × 12-15",rest:"60s",ty:"I",cues:["Cable pakad ke ulta jhuk (lean away) — side delt poora stretch mein aaye.","Kohni lead kare. Kandha mat utha.","2 sec neeche. Side delt ka best movement."]},
- {n:"Rope Pushdown",sr:"3 × 12-15",rest:"superset",ty:"I",cues:["Kohni sharir se chipki, hile nahi.","Neeche jaake rassi ko bahar khol — ye LATERAL HEAD hai.","Poora lockout, 1 sec hold."]},
- {n:"Hammer Curl",sr:"3 × 10-12",rest:"45s",ty:"I",cues:["Hatheli andar (neutral) — BRACHIALIS, jo arm ko side se mota dikhata hai.","Kohni fixed. Jhoola mat.","2–3 sec neeche."]}]},
+ {n:"Lat Pulldown (neutral)",sr:"3 × 10-15",vid:"JbIiqt_PpmE",rest:"2 min",ty:"C",cues:["Neutral grip (hatheli aamne-saamne) — alag angle, lat pe zyada.","Bar chest ke upar tak la. Peeche mat kheench.","Kohni jeb tak. 2 sec neeche."]},
+ {n:"Flat DB Press / Bench",sr:"4 × 8-12",vid:"SidmT09GXz8",rest:"2 min",ty:"C",cues:["Upper A incline tha — yahan flat. Do angle = poora chest.","Kohni 45–60°. Bar/dumbbell chest ke lower part pe aaye.","3 sec neeche. Shoulder se zyada neeche mat ja."]},
+ {n:"Seated Cable Row",sr:"3 × 10-15",vid:"ExCeGxstmiw",rest:"90s",ty:"C",cues:["Torso still rahe — jhoola mat. Sirf arms aur blades chalein.","Kohni kandhe se peeche jaaye. Upar 1 sec squeeze.","Neeche stretch — blades aage jaane de."]},
+ {n:"Cable Fly / Pec Deck",sr:"3 × 12-15",vid:"CRroep849bU",rest:"60s",ty:"I",cues:["Bahar jaate waqt POORA stretch — chest khiche.","Andar aake 1 sec squeeze. Kohni thoda moda rahe.","Halka weight. Stretch > weight."]},
+ {n:"Face Pull",sr:"4 × 15-20",vid:"foNiffQNMO0",rest:"60s",ty:"I",cues:["Rassi aankhon ki level pe. Rear delt + shoulder health — ye mat chhod.","Kohni upar, haath bahar — double-bicep pose jaisa.","Har rep 1 sec hold. Halka hi rahe, 15–20 reps."]},
+ {n:"Lean-Away Cable Lateral Raise",sr:"4 × 12-15",vid:"gsC3pd6lfKY",rest:"60s",ty:"I",cues:["Cable pakad ke ulta jhuk (lean away) — side delt poora stretch mein aaye.","Kohni lead kare. Kandha mat utha.","2 sec neeche. Side delt ka best movement."]},
+ {n:"Rope Pushdown",sr:"3 × 12-15",vid:"7OF77JMEXhM",rest:"superset",ty:"I",cues:["Kohni sharir se chipki, hile nahi.","Neeche jaake rassi ko bahar khol — ye LATERAL HEAD hai.","Poora lockout, 1 sec hold."]},
+ {n:"Hammer Curl",sr:"3 × 10-12",vid:"7liraBvhr14",rest:"45s",ty:"I",cues:["Hatheli andar (neutral) — BRACHIALIS, jo arm ko side se mota dikhata hai.","Kohni fixed. Jhoola mat.","2–3 sec neeche."]}]},
 {id:"lb",day:"FRIDAY",name:"LOWER B",sub:"Hinge day — hip dominant, no squat",color:"#C2571E",sets:20,time:"~52 min",purpose:"Squat aaj nahi — isliye lower back aur knees ko poora rest milta hai. Hamstrings hip-hinge se, calves soleus se. Ye din usi ke liye hai.",
  focus:["RDL — kamar FLAT, kabhi round nahi. Bar taangon se chipki.","Bulgarian — saamne wala pair kaam kare, dheere neeche.","Seated calf — soleus, baith ke. Standing se alag muscle.","RDL pe RIR 2–3 — kabhi failure nahi."],
  ex:[
- {n:"Romanian Deadlift",sr:"3 × 5-8",rest:"2.5 min",ty:"N",cues:["Hip peeche jaaye, ghutne bas thoda mode — ye squat nahi hai.","Kamar FLAT — kabhi round nahi. Bar taangon se chipki rahe.","Hamstring mein stretch feel ho, phir hip aage push.","RIR 2–3. Kabhi failure nahi."]},
- {n:"Bulgarian Split Squat",sr:"3 × 8-12 / leg",rest:"90s",ty:"C",cues:["Peeche wala pair bench pe. Saamne wala pair kaam kare.","Dheere neeche — ghutna zameen ke paas.","Balance ke liye haath se support pakad sakta hai. Sharm nahi."]},
- {n:"Leg Extension",sr:"3 × 12-15",rest:"60s",ty:"I",cues:["Quads isolated. Upar 1 sec squeeze, 3 sec neeche.","Halka weight, poora range — yahan weight matter nahi karta."]},
+ {n:"Romanian Deadlift",sr:"3 × 5-8",vid:"vJ4o3jgG-8w",rest:"2.5 min",ty:"N",cues:["Hip peeche jaaye, ghutne bas thoda mode — ye squat nahi hai.","Kamar FLAT — kabhi round nahi. Bar taangon se chipki rahe.","Hamstring mein stretch feel ho, phir hip aage push.","RIR 2–3. Kabhi failure nahi."]},
+ {n:"Bulgarian Split Squat",sr:"3 × 8-12 / leg",vid:"N3PwDQ1X8ow",rest:"90s",ty:"C",cues:["Peeche wala pair bench pe. Saamne wala pair kaam kare.","Dheere neeche — ghutna zameen ke paas.","Balance ke liye haath se support pakad sakta hai. Sharm nahi."]},
+ {n:"Leg Extension",sr:"3 × 12-15",vid:"SAkjLQFQGLU",rest:"60s",ty:"I",cues:["Quads isolated. Upar 1 sec squeeze, 3 sec neeche.","Halka weight, poora range — yahan weight matter nahi karta."]},
  {n:"Seated Leg Curl",sr:"4 × 12-15",rest:"60s",ty:"I",cues:["Hamstrings ki doosri frequency. 2 sec neeche.","Pad ko mat jhata. Poora range."]},
- {n:"Seated Calf Raise",sr:"4 × 15-20",rest:"60s",ty:"I",cues:["SOLEUS (neeche wala calf) — baith ke, ghutne 90°.","Neeche poora stretch, upar 1 sec hold.","15–20 reps, slow. Ye standing se alag muscle hai."]},
- {n:"Cable Crunch",sr:"3 × 15",rest:"45s",ty:"A",cues:["Rassi sar ke peeche, ghutne zameen pe.","Pet ko andar kheench (crunch) — hip se mat kheench.","2 sec neeche, control."]}]}
+ {n:"Seated Calf Raise",sr:"4 × 15-20",vid:"B5MKjeSeM7g",rest:"60s",ty:"I",cues:["SOLEUS (neeche wala calf) — baith ke, ghutne 90°.","Neeche poora stretch, upar 1 sec hold.","15–20 reps, slow. Ye standing se alag muscle hai."]},
+ {n:"Cable Crunch",sr:"3 × 15",vid:"xx5fM5rOxtk",rest:"45s",ty:"A",cues:["Rassi sar ke peeche, ghutne zameen pe.","Pet ko andar kheench (crunch) — hip se mat kheench.","2 sec neeche, control."]}]}
 ];
 const TY={C:["compound · RIR 2 (aakhri set bhi)","c"],I:["isolation · RIR 1 · last set failure","i"],N:["squat/RDL · RIR 2-3 · NEVER failure","n"],A:["abs · RIR 1 · last set failure","a"]};
 
@@ -1906,7 +1927,7 @@ function buildGYM(){
         <p class="b" style="font-size:12px;padding:8px 0 10px">${d.purpose}</p>
         ${d.ex.map((x,j)=>`
           <div class="ex">
-            <div class="exh"><div class="nm">${j+1}. ${x.n}</div><div class="sr" style="color:${d.color}">${x.sr}</div></div>
+            <div class="exh"><div class="nm">${j+1}. ${x.n}</div><div class="sr" style="color:${d.color}">${x.sr}</div>${x.vid?'<button class="ex-vid" data-vid="'+x.vid+'" data-nm="'+x.n.replace(/"/g,'')+'">&#9654; VIDEO</button>':''}</div>
             <div class="meta"><span class="pill ${TY[x.ty][1]}">${TY[x.ty][0]}</span><span class="pill r">rest ${x.rest}</span></div>
             <ul class="cues">${x.cues.map(c=>`<li>${c}</li>`).join('')}</ul>
           </div>`).join('')}
@@ -3462,6 +3483,7 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
     card.innerHTML =
       '<div class="rn-top"><div><div style="font-size:9px;letter-spacing:2.4px;font-weight:800;color:var(--gold)">' + esc(d.day) + ' · ' + esc(d.name) + ' · EX ' + (RN.ex + 1) + '/' + d.ex.length + '</div>' +
       '<div class="rn-name">' + esc(ex.n) + '</div><div class="rn-meta">' + esc(ex.sr) + ' · rest ' + esc(ex.rest) + ' · RIR ' + (ex.ty === 'C' || ex.ty === 'N' ? 2 : 1) + '</div></div>' +
+      (ex.vid ? '<button class="rn-vid" data-vid="' + ex.vid + '" data-nm="' + esc(ex.n) + '">&#9654;</button>' : '') +
       '<button class="rn-x" id="rnX">\u00D7</button></div>' +
       '<div class="rn-prog"><i style="width:' + pctDone + '%"></i></div>' +
       '<div class="rn-days">' + arr.map(function (x, i) {
@@ -3908,22 +3930,74 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
       b.onpointerdown = function () {
         if (!b.dataset.pl) return;
         tmr = setTimeout(function () {
-          if (confirm('Playlist "' + b.textContent + '" delete karein?\nGaane delete nahi honge — SAB me rahenge.')) {
-            lsSet(KP, pls().filter(function (p) { return p.id !== b.dataset.pl; }));
-            var f = files().map(function (x) { if (x.pl === b.dataset.pl) x.pl = ''; return x; });
-            lsSet(KF, f);
-            var l = links().map(function (x) { if (x.pl === b.dataset.pl) x.pl = ''; return x; });
-            lsSet(KL, l);
-            if (S.filter === b.dataset.pl) S.filter = '';
-            hint('Playlist hata di — gaane SAB me hain.');
-            render();
-          }
-        }, 750);
+          tmr = null;
+          plManage(b.dataset.pl);
+        }, 650);
       };
       b.onpointerup = b.onpointerleave = b.onpointercancel = function () { if (tmr) { clearTimeout(tmr); tmr = null; } };
     });
     var nb = el('sgPlNew');
     if (nb) nb.onclick = newPl;
+  }
+
+  function sheetHost(html) {
+    var host = document.createElement('div');
+    host.id = 'sgSheetHost';
+    host.innerHTML = html;
+    document.body.appendChild(host);
+    host.querySelector('#sgShBg').onclick = function (e) {
+      if (e.target.id === 'sgShBg') host.remove();
+    };
+    var x = host.querySelector('[data-close]');
+    if (x) x.onclick = function () { host.remove(); };
+    return host;
+  }
+
+  function plManage(id) {
+    var p = null, P = pls();
+    for (var i = 0; i < P.length; i++) if (P[i].id === id) p = P[i];
+    if (!p) return;
+    var n = view().length;
+    var host = sheetHost('<div class="sg-sh-bg" id="sgShBg"><div class="sg-sh">' +
+      '<div class="sg-sh-t">Playlist: ' + esc(p.name) + '</div>' +
+      '<button class="sg-sh-o" data-ren="1">&#9998; Naam badlo (rename)</button>' +
+      '<button class="sg-sh-o sg-sh-del" data-del="1">&#128465; Playlist delete karo</button>' +
+      '<div class="sg-sh-sub">' + (n ? (n + ' gaana isme hain — delete pe gaane nahi jayenge, SAB me aa jayenge.') : 'Ye playlist khaali hai.') + '</div>' +
+      '<button class="sg-sh-x" data-close="1">Band karo</button></div></div>');
+    host.querySelector('[data-ren]').onclick = function () { host.remove(); plRename(id); };
+    host.querySelector('[data-del]').onclick = function () {
+      host.remove();
+      lsSet(KP, pls().filter(function (q) { return q.id !== id; }));
+      lsSet(KF, files().map(function (x) { if (x.pl === id) x.pl = ''; return x; }));
+      lsSet(KL, links().map(function (x) { if (x.pl === id) x.pl = ''; return x; }));
+      if (S.filter === id) { S.filter = ''; S.i = -1; }
+      hint('Playlist delete ho gayi \u2014 gaane SAB me hain.');
+      render();
+    };
+  }
+
+  function plRename(id) {
+    var P = pls(), p = null;
+    for (var i = 0; i < P.length; i++) if (P[i].id === id) p = P[i];
+    if (!p) return;
+    var host = sheetHost('<div class="sg-sh-bg" id="sgShBg"><div class="sg-sh">' +
+      '<div class="sg-sh-t">Playlist ka naya naam</div>' +
+      '<input class="sg-sh-in" id="sgRnIn" maxlength="28" value="' + esc(p.name) + '">' +
+      '<div class="sg-linkbtns" style="margin-top:9px"><button class="sg-ab sg-save" id="sgRnOk">Save</button>' +
+      '<button class="sg-ab" data-close="1">Cancel</button></div></div></div>');
+    var inp = host.querySelector('#sgRnIn');
+    setTimeout(function () { try { inp.focus(); inp.select(); } catch (e) {} }, 60);
+    function ok() {
+      var v = (inp.value || '').trim();
+      if (!v) { inp.focus(); return; }
+      var Q = pls();
+      for (var j = 0; j < Q.length; j++) if (Q[j].id === id) Q[j].name = v.slice(0, 28);
+      lsSet(KP, Q);
+      host.remove(); render();
+      hint('Naam badal gaya: ' + v);
+    }
+    host.querySelector('#sgRnOk').onclick = ok;
+    inp.onkeydown = function (e) { if (e.key === 'Enter') ok(); };
   }
 
   function newPl() {
@@ -3938,7 +4012,7 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
       }).join('') + '</div>' +
       '<div class="sg-linkbtns" style="margin-top:9px"><button class="sg-ab sg-save" id="sgPlOk">Banao</button>' +
       '<button class="sg-ab" id="sgPlNo">Cancel</button></div></div></div>';
-    T.appendChild(host);
+    document.body.appendChild(host);
     var inp = host.querySelector('#sgPlIn');
     setTimeout(function () { try { inp.focus(); } catch (e) {} }, 60);
     function close() { host.remove(); }
@@ -3989,7 +4063,7 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
     var host = document.createElement('div');
     host.id = 'sgSheetHost';
     host.innerHTML = h;
-    T.appendChild(host);
+    document.body.appendChild(host);
     function close() { var q = document.getElementById('sgSheetHost'); if (q) q.remove(); }
     host.querySelectorAll('[data-set]').forEach(function (b) {
       b.onclick = function () { setPl(x, b.dataset.set); close(); };
@@ -4336,6 +4410,44 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
   });
 
   render();
+})();
+</script>
+
+<script>
+/* ================= FORM VIDEO PLAYER ================= */
+(function () {
+  function httpsOk() {
+    try { return location.protocol === 'https:' && !!location.origin && location.origin !== 'null'; }
+    catch (e) { return false; }
+  }
+  function close() { var b = document.querySelector('.vd-bg'); if (b) b.remove(); }
+  function open(id, name) {
+    close();
+    var url = 'https://www.youtube.com/shorts/' + id;
+    var bg = document.createElement('div');
+    bg.className = 'vd-bg';
+    var inner;
+    if (httpsOk()) {
+      inner = '<div class="vd-box"><iframe src="https://www.youtube.com/embed/' + id +
+        '?autoplay=1&playsinline=1&rel=0&modestbranding=1&origin=' + encodeURIComponent(location.origin) +
+        '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
+    } else {
+      inner = '<div class="vd-msg">Video yahan nahi chalega (app file se khula hai &mdash; YouTube ko https website chahiye).<br>' +
+        'Hosted app me ye kahin bhi chalega.<br><a href="' + url + '" target="_blank" rel="noopener">YouTube me kholo &#8599;</a></div>';
+    }
+    bg.innerHTML = '<div class="vd-card"><div class="vd-top"><div class="vd-t">' + (name || 'Form video') +
+      '</div><button class="vd-x" aria-label="band">&times;</button></div>' + inner + '</div>';
+    document.body.appendChild(bg);
+    bg.querySelector('.vd-x').onclick = close;
+    bg.onclick = function (e) { if (e.target === bg) close(); };
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-vid]') : null;
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    open(b.getAttribute('data-vid'), b.getAttribute('data-nm'));
+  }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 })();
 </script>
 <script>
