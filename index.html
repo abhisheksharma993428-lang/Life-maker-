@@ -3837,7 +3837,7 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
   var T = document.getElementById('s-song');
   if (!T) return;
   var KF = 'jeebro_songs_files_v1', KL = 'jeebro_songs_links_v1', KP = 'jeebro_songs_pls_v1';
-  var S = { i: -1, url: null, ready: false, mode: '', loop: 0, filter: '', shuf: false, sq: null, pre: null, cur: '' };
+  var S = { i: -1, url: null, ready: false, mode: '', loop: 0, filter: '', shuf: false, sq: null, pre: null, cur: '', adv: 0 };
   var YT_P = null, YT_TIMER = null, YT_TRY = null;
 
   function esc(v) {
@@ -4445,6 +4445,24 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
   }
 
   /* ---------- play (sab modes) ---------- */
+  /* ek hi baar advance ho (ended + timeupdate dono aa sakte hain) */
+  function advance() {
+    var t = Date.now();
+    if (t - (S.adv || 0) < 1200) return;
+    S.adv = t;
+    autoNext();
+  }
+  /* play() block ho jaye (background/autoplay policy) to 3 baar retry */
+  function playTry(n) {
+    A.play().then(function () {
+      hint(S.mode === 'file' ? 'Chal raha hai \u2014 app band karke bhi bajega.' : 'Direct audio link chal raha hai \u2014 bina video, app ke andar.');
+    }).catch(function () {
+      if (n < 3) { setTimeout(function () { playTry(n + 1); }, n === 0 ? 250 : 800); return; }
+      hint('Autoplay block ho gaya \u2014 player me \u25b6 ek baar dabao.');
+      try { el('sgPlay').innerHTML = ICO.playB; } catch (e) {}
+      render();
+    });
+  }
   function play(i) {
     var L = view();
     if (!L[i]) return;
@@ -4472,11 +4490,7 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
       else A.src = src;
       S.ready = true;
       setNow(x.name); media(x.name);
-      A.play().then(function () {
-        hint(S.mode === 'file' ? 'Chal raha hai \u2014 app band karke bhi bajega.' : 'Direct audio link chal raha hai \u2014 bina video, app ke andar.');
-      }).catch(function () {
-        hint('Play nahi hua \u2014 ek baar phir play dabao.');
-      });
+      playTry(0);
       render();
       preNext();
     }
@@ -4667,8 +4681,19 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
     render();
   });
   A.addEventListener('ended', function () {
-    if (S.loop === 1) { try { A.currentTime = 0; A.play().catch(function () {}); } catch (e) {} return; }
-    autoNext();
+    if (S.loop === 1) { try { A.currentTime = 0; playTry(0); } catch (e) {} return; }
+    advance();
+  });
+  /* BACKGROUND FIX: kuch phones pe 'ended' fire nahi hota.
+     timeupdate (media chal raha ho to background me bhi chalta hai) se
+     aakhri 0.45 sec pe hi agla gaana laga dete hain. */
+  A.addEventListener('timeupdate', function () {
+    if (!S.ready || S.loop === 1) return;
+    var d = A.duration;
+    if (!d || !isFinite(d)) return;
+    if (A.currentTime < 0.4) return;
+    if (d - A.currentTime > 0.45) return;
+    advance();
   });
   A.addEventListener('error', function () {
     if (!S.ready) return;
@@ -4728,5 +4753,6 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
   });
 }
 </script>
-</body>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6feb40fbc729993',t:'MTc5ODI3MzYxNQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6feb40fbc729993',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
