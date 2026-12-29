@@ -793,6 +793,9 @@ body.d6 .ex-vid{background:rgba(212,162,74,.14);border-color:rgba(212,162,74,.4)
 body.d6 .rn-set{background:#111B29;border-color:#26344B}
 .rn-set small{display:block;font-size:8px;color:var(--muted);font-weight:800;letter-spacing:.8px;margin-bottom:3px}
 .rn-set.done{background:rgba(31,107,62,.12);border-color:var(--green);color:var(--green)}
+.rn-set.last{background:#f4f6f8;border-style:dashed;border-color:#c8d1da;color:#8592a0}
+.rn-set .tag{display:block;font-size:7.5px;font-weight:800;letter-spacing:.6px;margin-top:3px;text-transform:uppercase;color:#9aa6b3}
+.rn-set.done .tag{color:var(--green)}
 .rn-set:active{transform:scale(.97)}
 .rn-timer{text-align:center;margin:6px 0 4px}
 .rn-timer .t{font-size:40px;font-weight:800;letter-spacing:-2px;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1}
@@ -2368,6 +2371,11 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
     return 90;
   }
 
+  /* aaj ki date — set ke saath save hoti hai taki purane sets 'aaj done' na dikhein */
+  function dayKey(){ var t=new Date(); return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0'); }
+  function setDoneToday(dayId, ei, si){ try{ return (dbOf()['gdt_'+dayId+'_'+ei+'_'+si]===dayKey()); }catch(e){ return false; } }
+  function doneTodayCount(dayId, ei, sets){ var n=0; for(var i=0;i<sets;i++) if(setDoneToday(dayId,ei,i)) n++; return n; }
+
   /* ---------- coach ---------- */
   function stepFor(ty) { return 2.5; }
   function targetFor(d, ei) {
@@ -3510,15 +3518,17 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
     var arr = prog();
     var tg = tgOf(RN.ex), sr = parseSR(ex.sr);
     var rp = repOf(RN.ex, tg);
-    var doneN = cellsOf(d.id, RN.ex).length;
+    var doneN = doneTodayCount(d.id, RN.ex, sr.sets);
     var pctDone = ((RN.ex + Math.min(doneN, sr.sets) / sr.sets) / d.ex.length * 100).toFixed(0);
     var setsHtml = '';
     for (var i = 0; i < sr.sets; i++) {
       var cellNow = parseCell(dbOf()[d.id + '_' + RN.ex + '_s' + i]);
-      var filled = !!cellNow;
+      var isToday = setDoneToday(d.id, RN.ex, i);
       var baseW = tg.w || RN.wt || 0;
       var label = cellNow ? (cellNow.w + '×' + cellNow.r) : (baseW ? (baseW + '×' + rp) : (rp + ' rep'));
-      setsHtml += '<button class="rn-set' + (filled ? ' done' : '') + '" data-si="' + i + '"><small>S' + (i + 1) + '</small>' + label + '</button>';
+      var cls = isToday ? ' done' : (cellNow ? ' last' : '');
+      var tag = isToday ? '<span class="tag">aaj ✓</span>' : (cellNow ? '<span class="tag">pichhla</span>' : '');
+      setsHtml += '<button class="rn-set' + cls + '" data-si="' + i + '"><small>S' + (i + 1) + '</small>' + label + tag + '</button>';
     }
     card.innerHTML =
       '<div class="rn-top"><div><div style="font-size:9px;letter-spacing:2.4px;font-weight:800;color:var(--gold)">' + esc(d.day) + ' · ' + esc(d.name) + ' · EX ' + (RN.ex + 1) + '/' + d.ex.length + '</div>' +
@@ -3594,6 +3604,7 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
     try {
       if (typeof DB !== 'undefined' && typeof saveDB === 'function') {
         DB[d.id + '_' + RN.ex + '_s' + si] = val;
+        DB['gdt_' + d.id + '_' + RN.ex + '_' + si] = dayKey();
         saveDB();
       }
     } catch (e) {}
@@ -4786,6 +4797,6 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
   });
 }
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a7103e74be6f1e8f',t:'MTc5ODQ1NzU0MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a7103e74be6f1e8f',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a719996eaa88f64b',t:'MTc5ODU1NTY0MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a719996eaa88f64b',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
