@@ -1,5 +1,5 @@
 /* JEE BRO — offline cache (network-first: naya build apne aap aa jata hai) */
-const CACHE = 'jeebro-v8';
+const CACHE = 'jeebro-v12';
 const FILES = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
