@@ -395,7 +395,7 @@ body{padding-bottom:104px;letter-spacing:-.01em}
 .top .brand{margin-bottom:11px;align-items:center;gap:10px}
 .top .kick{font-size:9px;letter-spacing:3.4px;opacity:.95}
 .top .ttl{font-size:15.5px;letter-spacing:-.4px;line-height:1}
-.thm{
+.thm{min-height:40px;
   margin-left:auto;display:inline-flex;align-items:center;justify-content:center;
   width:34px;height:34px;border-radius:11px;cursor:pointer;
   background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.13);
@@ -488,6 +488,7 @@ body.d6{
   --cream:#0A101A; --navy:#0B1220; --gold:#D9B441; --goldL:#F0D07E;
   --line:#22304A; --line2:#1A2436;
   --ink:#E9EEF6; --soft:#C0CADA; --muted:#8E9BAF;
+  --red:#F08A7C; --green:#6EE7A0;
   --sh-1:0 1px 2px rgba(0,0,0,.5), 0 8px 22px -16px rgba(0,0,0,.9);
   --sh-2:0 2px 8px rgba(0,0,0,.55), 0 18px 40px -24px rgba(0,0,0,1);
   --ring:0 0 0 3px rgba(217,180,65,.25);
@@ -691,7 +692,7 @@ body.d6 .t7-ic{background:#1A2637}
 .t7-tx{flex:1;min-width:0}
 .t7-tx b{display:block;font-size:13px;color:var(--ink);font-weight:800;letter-spacing:-.2px}
 .t7-tx span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
-.t7-go{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:8px 13px;font:inherit;font-size:11px;
+.t7-go{min-height:40px;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:8px 13px;font:inherit;font-size:11px;
   font-weight:800;cursor:pointer;white-space:nowrap;transition:.15s}
 .t7-go:active{transform:scale(.95)}
 body.d6 .t7-go{background:linear-gradient(180deg,#D9B441,#B8912A);color:#17110A}
@@ -715,6 +716,44 @@ body.d6 .hm i{background:#1B2637}
 body.d6 .hm i.l1{background:#1E3A2A}.hm i.l2{background:#2C5A3E}
 body.d6 .hm i.l3{background:#3F8A5E}.hm i.l4{background:#5FBE87}
 .hm-lg{display:flex;gap:10px;margin-top:8px;font-size:8.5px;color:var(--muted);font-weight:700;letter-spacing:.4px}
+.w12-sum{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:14px 0 6px}
+.w12-st{background:rgba(20,38,60,.045);border:1px solid var(--line);border-radius:11px;padding:9px 11px}
+.w12-st b{display:block;font-size:17px;letter-spacing:-.5px;color:var(--ink)}
+.w12-st span{font-size:8.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);font-weight:800}
+body.d6 .w12-st{background:rgba(255,255,255,.05);border-color:#22304A}
+body.d6 .w12-st b{color:#EAF0F8}
+.w12-hd{display:flex;justify-content:space-between;align-items:center;margin:14px 0 2px;font:800 8.5px/1 ui-monospace,monospace;letter-spacing:.14em;color:var(--muted)}
+.w12{border-top:1px solid var(--line);padding:11px 0 10px;cursor:pointer}
+body.d6 .w12{border-color:#1E2A3E}
+.w12-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.w12-n{font-weight:900;font-size:13.5px;letter-spacing:-.2px;color:var(--ink)}
+body.d6 .w12-n{color:#EAF0F8}
+.w12-n small{display:block;font-weight:700;font-size:9.5px;color:var(--muted);letter-spacing:.02em;margin-top:2px}
+.w12-v{font:800 9px/1 ui-monospace,monospace;letter-spacing:.09em;padding:5px 7px;border-radius:6px;white-space:nowrap}
+.w12-v.g{background:rgba(31,107,62,.13);color:var(--green)}
+.w12-v.y{background:rgba(201,162,39,.18);color:#8A6B12}
+.w12-v.r{background:rgba(190,60,40,.12);color:#A33A28}
+body.d6 .w12-v.g{background:rgba(63,169,110,.18);color:#6EE7A0}
+body.d6 .w12-v.y{background:rgba(212,162,74,.2);color:#E2BE6E}
+body.d6 .w12-v.r{background:rgba(248,113,113,.16);color:#FCA5A5}
+.w12-m{display:flex;gap:13px;margin-top:7px;font-size:11.5px;color:var(--muted);font-weight:700}
+.w12-m b{color:var(--ink)}
+body.d6 .w12-m b{color:#EAF0F8}
+.w12-m .z{opacity:.45}
+.w12-days{display:flex;gap:3px;margin-top:8px}
+.w12-days i{flex:1;height:5px;border-radius:3px;background:rgba(20,38,60,.10)}
+body.d6 .w12-days i{background:rgba(255,255,255,.10)}
+.w12-days i.a{background:var(--gold)}
+.w12-days i.b{background:#2E7D32}
+.w12-detail{display:none;margin-top:9px;font-size:11px;line-height:1.7;color:var(--muted);border-left:2px solid var(--gold);padding-left:9px}
+.w12.open .w12-detail{display:block}
+.w12-detail b{color:var(--ink)}
+body.d6 .w12-detail b{color:#EAF0F8}
+.w12-hint{margin-top:9px;text-align:center;font-size:10px;color:var(--muted);font-weight:700}
+.w12-d{font-size:9px;font-weight:800;margin-left:4px;letter-spacing:0}
+.w12-d.up{color:var(--green)}.w12-d.dn{color:#A33A28}
+body.d6 .w12-d.up{color:#6EE7A0}body.d6 .w12-d.dn{color:#FCA5A5}
+.w12-lab{font-size:9px;font-weight:800;letter-spacing:.06em;color:var(--muted);margin-left:3px;text-transform:uppercase}
 .hm-lg i{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:3px;vertical-align:middle}
 
 /* weight spark */
@@ -743,10 +782,15 @@ body.d6 .ft-ring{background:conic-gradient(var(--gold) calc(var(--p)*1%), rgba(2
 body.d6 .ft-ring:before{background:#111B29}
 .ft-time{position:relative;font-size:31px;font-weight:800;letter-spacing:-1.6px;color:var(--ink);font-variant-numeric:tabular-nums}
 .ft-hint{margin-top:9px;font-size:10.5px;font-weight:700;border-radius:9px;padding:7px 9px;background:rgba(20,38,60,.06);color:var(--muted);line-height:1.4}
-.ft-hint.ok{background:rgba(31,107,62,.12);color:#1F6B3E}
+.ft-hint.ok{background:rgba(31,107,62,.12);color:var(--green)}
 .ft-hint.bad{background:rgba(190,60,40,.12);color:#A33A28}
 .ft-lbl{position:absolute;bottom:30px;font-size:8px;letter-spacing:2px;font-weight:800;color:var(--muted)}
 .ft-btns{display:flex;gap:8px}
+.ft-len{display:flex;gap:7px;margin:2px 0 12px}
+.ft-len button{min-height:40px;flex:1;border:1px solid rgba(20,38,60,.16);background:rgba(20,38,60,.04);border-radius:10px;padding:9px 0;font:800 11px/1 inherit;letter-spacing:.06em;color:var(--muted);cursor:pointer}
+.ft-len button.on{background:var(--gold);border-color:var(--gold);color:#141B26}
+body.d6 .ft-len button{border-color:rgba(255,255,255,.16);background:rgba(255,255,255,.05)}
+body.d6 .ft-len button.on{background:var(--gold);border-color:var(--gold);color:#111B29}
 .ft-btns .btn{flex:1}
 
 /* runner */
@@ -839,7 +883,7 @@ body.d6 .t7-vb{background:#111B29;border-color:#22304A}
 body.d6 .rn-d{background:#111B29;border-color:#26344B}
 .rn-d.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 body.d6 .rn-d.on{background:linear-gradient(180deg,#D9B441,#B8912A);color:#17110A;border-color:#D9B441}
-.t7-start{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:6px 10px;font:inherit;font-size:10px;
+.t7-start{min-height:40px;background:var(--navy);color:#fff;border:0;border-radius:8px;padding:6px 10px;font:inherit;font-size:10px;
   font-weight:800;cursor:pointer;margin-left:auto;flex:0 0 auto;transition:.15s}
 body.d6 .t7-start{background:linear-gradient(180deg,#D9B441,#B8912A);color:#17110A}
 .t7-start:active{transform:scale(.95)}
@@ -901,7 +945,7 @@ body.d6 .bk-sum>div{background:rgba(255,255,255,.06)}
 .bk-sum b{display:block;font-size:17px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums}
 .bk-sum span{font-size:8.5px;font-weight:800;letter-spacing:.9px;color:var(--muted);text-transform:uppercase}
 .bk-note{font-size:11px;line-height:1.5;color:var(--muted);margin-bottom:9px}
-.bk-last{font-size:11.5px;font-weight:800;color:#1F6B3E;background:rgba(31,107,62,.10);
+.bk-last{font-size:11.5px;font-weight:800;color:var(--green);background:rgba(31,107,62,.10);
   border-radius:9px;padding:8px 10px;margin-bottom:10px}
 .bk-last.warn{color:#8A5A00;background:rgba(201,162,39,.16)}
 body.d6 .bk-last{color:#8FD3AC;background:rgba(143,211,172,.12)}
@@ -937,7 +981,7 @@ body.d6 .sy-f input{background:rgba(255,255,255,.06);border-color:rgba(255,255,2
 .sy-f input:focus{outline:2px solid rgba(201,162,39,.55);outline-offset:1px}
 .sy-stat{display:block;margin-top:10px;font-size:11px;font-weight:800;border-radius:9px;padding:8px 10px;
   background:rgba(20,38,60,.06);color:var(--muted)}
-.sy-stat.ok{background:rgba(31,107,62,.12);color:#1F6B3E}
+.sy-stat.ok{background:rgba(31,107,62,.12);color:var(--green)}
 .sy-stat.bad{background:rgba(190,60,40,.12);color:#A33A28}
 .sy-stat.work{background:rgba(201,162,39,.16);color:#8A5A00}
 body.d6 .sy-stat{background:rgba(255,255,255,.06)}
@@ -1112,7 +1156,7 @@ body.d6 .sg-bar{background:#26344B}
 
 <div class="top">
   <div class="wrap">
-    <div class="brand"><div class="kick">JEE BRO</div><div class="ttl">ALL IN ONE<span class="bld">v7.9</span></div></div>
+    <div class="brand"><div class="kick">JEE BRO</div><div class="ttl">ALL IN ONE<span class="bld">v7.9.5</span></div></div>
     <div class="nav" id="nav">
       <button data-s="diet" class="on"><span class="ic">🍚</span>Diet</button>
       <button data-s="jee"><span class="ic">📚</span>JEE</button>
@@ -1528,7 +1572,7 @@ body.d6 .sg-bar{background:#26344B}
     <table class="tbl">
       <tr><th>Exercise type</th><th>Rest</th><th>Kaunse</th></tr>
       <tr><td><b>SQUAT / RDL</b></td><td><b>2.5–3 min</b></td><td>Kamar aur ghutne — poora recovery chahiye</td></tr>
-      <tr><td><b>BAAKI COMPOUND</b></td><td><b>2 min</b></td><td>Incline press, flat press, pull-up, row, leg press</td></tr>
+      <tr><td><b>BAAKI COMPOUND</b></td><td><b>2 min</b></td><td>Incline press, flat press, lat pulldown, row, leg press</td></tr>
       <tr><td><b>MACHINE ISOLATION</b></td><td><b>60 sec</b></td><td>Leg curl, leg extension, calf raise, fly</td></tr>
       <tr><td><b>ARMS / DELTS</b></td><td><b>45–60 sec</b></td><td>Curl, pushdown, lateral raise, face pull</td></tr>
       <tr><td><b>ABS</b></td><td><b>45 sec</b></td><td>Crunch, leg raise</td></tr>
@@ -1757,10 +1801,10 @@ const PH=[
 /* ================= GYM DATA ================= */
 const PROGRAM=[
 {id:"ua",day:"MONDAY",name:"UPPER A",sub:"Incline push + vertical pull",color:"#2E6FB7",sets:24,time:"~55 min",purpose:"Is din ka maksad: chest ko incline angle se, lat ko vertical pull se kharab karna. Teen bhaari compound pehle — yahin asli growth hoti hai. Baaki filling hai.",
- focus:["Incline press pe 3 sec neeche — chest mein stretch mehsoos hona chahiye.","Pull-up mein kohni se kheench, haath se nahi.","Lateral raise halka rahe — 12–20 reps.","Aakhri arm sets mein failure tak ja — bas wahi ek jagah."],
+ focus:["Incline press pe 3 sec neeche — chest mein stretch mehsoos hona chahiye.","Lat pulldown mein kohni se kheench, haath se nahi.","Lateral raise halka rahe — 12–20 reps.","Aakhri arm sets mein failure tak ja — bas wahi ek jagah."],
  ex:[
  {n:"Incline DB Press 30°",sr:"4 × 8-12",vid:"8fXfwG4ftaQ",rest:"2 min",ty:"C",cues:["Bench 30° pe set kar. Zyada upright kar diya toh ye shoulder press ban jaata hai.","Kohni 45° tucked, wrist kohni ke upar. 3 sec neeche — chest mein stretch feel ho.","Dumbbell kandhe se neeche jaane de. Bounce mat kar, niche se push kar."]},
- {n:"Weighted Pull-Up / Lat Pulldown",sr:"4 × 6-10",vid:"XxPnmbSBSZo",rest:"2 min",ty:"C",cues:["Haath se nahi, kohni se kheench. Kohni ko jeb ki taraf le ja.","Chest upar, neeche poora hang (scapula relax), upar chin bar ke paas.","Jhoola mat. 2 sec neeche — negative control kar."]},
+ {n:"Lat Pulldown",sr:"4 × 6-10",vid:"JbIiqt_PpmE",rest:"2 min",ty:"C",cues:["Kohni se kheench, haath se nahi. Kohni ko jeb ki taraf le ja — bar chest tak.","Chest upar, thoda peeche jhuk. Kandhe na uthe — sirf lat kaam kare.","Wapas jaate waqt 2 sec control — lat mein stretch feel ho. Jhoola mat."]},
  {n:"Seated DB Shoulder Press",sr:"3 × 8-12",vid:"JmJzqda_0XQ",rest:"90s",ty:"C",cues:["Bench 75–80° — bilkul 90° upright nahi.","Kohni thoda andar aur aage. Kandha upar mat utha (shrug mat kar).","Neeche kohni 90° tak. Lockout pe elbow hard mat khol."]},
  {n:"Chest-Supported DB Row",sr:"3 × 8-12",vid:"2ByilQ4NaAs",rest:"90s",ty:"C",cues:["Chest pad pe chipki rahe — ye lower back ko bachata hai.","Kohni peeche jaaye, kandha upar mat utha.","Upar 1 sec squeeze — shoulder blades ko milao."]},
  {n:"Cable Lateral Raise",sr:"4 × 12-20",vid:"C4qPnCKdzWY",rest:"60s",ty:"I",cues:["Cable peeche se aaye — tension neeche bhi bani rahe.","Kohni lead kare, haath sirf hook hai. Kandha upar mat shrug kar.","2 sec neeche. Halka weight, zyada reps — side delt ko volume chahiye."]},
@@ -1826,7 +1870,7 @@ function dietPanel(){
     <div class="phead"><div><div class="tag">${p.tag}</div><div class="rg">${p.range}</div><div class="ms">${p.months}</div></div>
       <div class="r"><div class="big">${p.kcal.toLocaleString()}</div><div class="lb">KCAL / DIN</div></div></div>
     <div class="stats">
-      <div class="stat"><div class="v" style="color:#1F6B3E">${p.p}<small>g</small></div><div class="n">PROTEIN</div></div>
+      <div class="stat"><div class="v" style="color:var(--green)">${p.p}<small>g</small></div><div class="n">PROTEIN</div></div>
       <div class="stat"><div class="v" style="color:#B36A10">${p.c}<small>g</small></div><div class="n">CARBS</div></div>
       <div class="stat"><div class="v" style="color:#A33B3B">${p.f}<small>g</small></div><div class="n">FAT</div></div>
       <div class="stat"><div class="v" style="color:${p.color}">${p.gain}</div><div class="n">KG / MO</div></div></div>
@@ -1844,9 +1888,9 @@ function dietPanel(){
       <div class="right"><div class="k">${m.k}</div><div class="u">KCAL</div><div class="m">P${m.p} C${m.c} F${m.f}</div></div>
     </div>`).join('')}
     <div class="fnote">
-      <div class="box"><div class="t">Maintenance</div><div class="v" style="color:#3E3931">${p.maint.toLocaleString()}</div><div class="s">is weight par</div></div>
+      <div class="box"><div class="t">Maintenance</div><div class="v" style="color:var(--soft)">${p.maint.toLocaleString()}</div><div class="s">is weight par</div></div>
       <div class="box"><div class="t">Surplus</div><div class="v" style="color:${sf>0?p.color:'#A33B3B'}">${sf>0?'+':''}${sf}</div><div class="s">kcal / din</div></div>
-      <div class="box"><div class="t">Protein / kg</div><div class="v" style="color:#1F6B3E">${(p.p/p.avg).toFixed(1)}</div><div class="s">gram per kg</div></div></div>
+      <div class="box"><div class="t">Protein / kg</div><div class="v" style="color:var(--green)">${(p.p/p.avg).toFixed(1)}</div><div class="s">gram per kg</div></div></div>
     <div class="callout" style="margin-top:14px"><div class="gt">Kyun ye rate</div>${p.why}</div>
     <div class="note" style="margin-top:11px">Roti <b>plain</b> (bina ghee). Ghee lagao to <b>+45 kcal / 2 roti</b> — peanut 25 → 15 g kar dena.</div>
   </div>`;
@@ -2047,7 +2091,7 @@ function renderLOG(){
     <div class="note" style="margin-bottom:12px;background:#FDF8E8;border-color:#E6D9A8">
       <b>Compound ka RIR 2 — aakhri set bhi RIR 2.</b> Isolation ka sirf aakhri set failure tak. Squat/RDL pe kabhi failure nahi.
     </div>
-    <div id="savTag" style="font:600 11px/1.5 system-ui,-apple-system,sans-serif;margin:-2px 0 10px;color:#1F6B3E"></div>
+    <div id="savTag" style="font:600 11px/1.5 system-ui,-apple-system,sans-serif;margin:-2px 0 10px;color:var(--green)"></div>
     <div class="logtop"><div class="g">
       <div class="fld"><label>Week</label><input data-k="week" value="${esc(DB.week)}" placeholder="1"></div>
       <div class="fld"><label>Body wt</label><input data-k="bw" value="${esc(DB.bw)}" placeholder="56"></div>
@@ -2383,6 +2427,10 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
     if (!cells.length) return { w: null, r: sr.lo, note: 'Pehli baar — halka shuru, form pehle', first: true };
     var topW = Math.max.apply(null, cells.map(function (c) { return c.w; }));
     var topR = Math.max.apply(null, cells.filter(function (c) { return c.w === topW; }).map(function (c) { return c.r; }));
+    if (topW === 0) {
+      /* bodyweight (pull-up etc.) — weight nahi badhta, reps badhte hain */
+      return { w: 0, r: Math.min(topR + 1, sr.hi), note: 'Bodyweight — rep badhao (' + Math.min(topR + 1, sr.hi) + ')' };
+    }
     var step = stepFor(ex.ty);
     if (topR >= sr.hi) return { w: topW + step, r: sr.lo, note: 'Top of range ho gaya — +' + step + ' kg' };
     return { w: topW, r: Math.min(topR + 1, sr.hi), note: 'Rep badhao — ' + (topR + 1) + ' target' };
@@ -2545,13 +2593,13 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
       h += '<div class="t7-row"><div class="t7-ic">\uD83D\uDE34</div><div class="t7-tx"><b>Rest day</b><span>8–10k steps · protein same · 8 ghante neend</span></div><button class="t7-go" data-act="run" data-di="0">Session kholo</button></div>';
     }
     h += '<div class="t7-row" data-act="diet"><div class="t7-ic">\uD83C\uDF5A</div><div class="t7-tx"><b>' + (pd.kcal ? pd.kcal.toLocaleString() : '2,704') + ' kcal · ' + (pd.p || 134) + ' g protein</b><span>' + (pd.tag ? esc(pd.tag) + ' · ' + esc(String(pd.range || '').replace(' kg', '')) : '5 meal') + ' · creatine 5 g · paani 3 L</span></div></div>';
-    h += '<div class="t7-row"><div class="t7-ic">\uD83D\uDCDA</div><div class="t7-tx"><b>Padhai ' + (jeeMin ? Math.round(jeeMin) + ' min ho gaye' : 'shuru nahi') + '</b><span>50 min padh + 10 min break</span></div><button class="t7-go" data-act="focus">Start</button></div>';
+    h += '<div class="t7-row"><div class="t7-ic">\uD83D\uDCDA</div><div class="t7-tx"><b>Padhai ' + (jeeMin ? Math.round(jeeMin) + ' min ho gaye' : 'shuru nahi') + '</b><span>50+10 ya 25+5 min</span></div><button class="t7-go" data-act="focus">Start</button></div>';
     h += '<div class="t7-row"><div class="t7-ic">\uD83C\uDF99</div><div class="t7-tx"><b>Awaaz 12 min</b><span>' + (r.voice ? 'AAJ HO GAYA ✓' : '5 kaam · 2 min each') + '</span></div><button class="t7-go" data-act="voice">' + (r.voice ? 'Dekho' : 'Karo') + '</button></div>';
     h += '</div>';
 
     /* habits */
     h += '<div class="t7-h">ROZ KI 4 AADAT</div><div class="t7-hab">';
-    [['creatine', '\uD83E\uDDC2', 'CREATINE'], ['water', '\uD83D\uDCA7', '3L PAANI'], ['steps', '\uD83D\uDC63', '10K STEP'], ['sleep', '\uD83D\uDE34', '8H NEEND']].forEach(function (x) {
+    [['prot', '\uD83E\uDD5B', 'PROTEIN'], ['water', '\uD83D\uDCA7', '3L PAANI'], ['steps', '\uD83D\uDC63', '10K STEP'], ['sleep', '\uD83D\uDE34', '8H NEEND']].forEach(function (x) {
       h += '<div class="t7-hb' + (r[x[0]] ? ' on' : '') + '" data-hab="' + x[0] + '"><div class="e">' + x[1] + '</div><div class="l">' + x[2] + '</div></div>';
     });
     h += '</div>';
@@ -2568,10 +2616,10 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
     }
 
     /* focus timer */
-    h += '<div class="t7-h">PADHAI TIMER — 50 / 10</div><div class="t7-card" id="ftCard">' + ftInner() + '</div>';
+    h += '<div class="t7-h">PADHAI TIMER — 50+10 / 25+5</div><div class="t7-card" id="ftCard">' + ftInner() + '</div>';
 
     /* heatmap */
-    h += '<div class="t7-h">12 HAFTE — EK NAZAR MEIN</div><div class="t7-card">' + heatmap() + '</div>';
+    h += '<div class="t7-h">12 HAFTE — EK NAZAR MEIN</div><div class="t7-card">' + heatmap() + weeks12() + '</div>';
 
     /* weight */
     h += '<div class="t7-h">WEIGHT</div><div class="t7-card">' + wtInner() + '</div>';
@@ -3132,6 +3180,97 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
     return { r: r, sc: sc };
   }
   var HMWORDS = ['kuch nahi', 'halka din', 'thoda hua', 'accha din', 'poora din'];
+  /* ---------- 12 hafte: hafta-wise asli hisaab ---------- */
+  function w12fmt(m) {
+    m = Math.round(m || 0);
+    if (m <= 0) return '0';
+    if (m < 60) return m + 'm';
+    var h = Math.floor(m / 60), r = m % 60;
+    return h + 'h' + (r ? ' ' + r + 'm' : '');
+  }
+  function w12short(d) { var M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; return d.getDate() + ' ' + M[d.getMonth()]; }
+  var W12D = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  function weeks12() {
+    var today = new Date(); today.setHours(12, 0, 0, 0);
+    var weeks = [], i, w;
+    for (w = 11; w >= 0; w--) {
+      var end = new Date(today); end.setDate(end.getDate() - w * 7);
+      var start = new Date(end); start.setDate(start.getDate() - 6);
+      var days = [], m = { jee: 0, gym: 0, voice: 0, act: 0 };
+      for (i = 0; i < 7; i++) {
+        var d = new Date(start); d.setDate(d.getDate() + i);
+        var k = ymd(d), r = DAYS[k] || {};
+        var jm = Math.round(Number(r.jee) || 0);
+        m.jee += jm; if (r.gym) m.gym++; if (r.voice) m.voice++;
+        if (r.gym || jm > 0 || r.voice) m.act++;
+        days.push({ d: d, k: k, jee: jm, gym: !!r.gym, voice: !!r.voice, future: d > today });
+      }
+      weeks.push({ n: 12 - w, start: start, end: end, days: days, m: m });
+    }
+    /* totals + best week + streak */
+    var tot = { jee: 0, gym: 0, voice: 0 }, best = null;
+    weeks.forEach(function (x) {
+      tot.jee += x.m.jee; tot.gym += x.m.gym; tot.voice += x.m.voice;
+      var sc = x.m.jee / 60 + x.m.gym * 3 + x.m.voice * 2;
+      if (!best || sc > best.sc) { best = { sc: sc, n: x.n, m: x.m }; }
+    });
+    var streak = 0, sd = new Date(today);
+    for (i = 0; i < 84; i++) {
+      var kk = ymd(sd), rr = DAYS[kk] || {};
+      if (rr.gym || (Number(rr.jee) || 0) > 0 || rr.voice) { streak++; sd.setDate(sd.getDate() - 1); }
+      else if (i === 0) { sd.setDate(sd.getDate() - 1); }   /* aaj na kiya to kal se gin */
+      else break;
+    }
+    var empty = tot.jee === 0 && tot.gym === 0 && tot.voice === 0;
+
+    var h = '<div class="w12-sum">' +
+      '<div class="w12-st"><b>' + w12fmt(tot.jee) + '</b><span>padhai · 12 hafte</span></div>' +
+      '<div class="w12-st"><b>' + tot.gym + ' din</b><span>gym · ' + Math.round(tot.gym / 48 * 100) + '%</span></div>' +
+      '<div class="w12-st"><b>' + tot.voice + ' din</b><span>awaaz practice</span></div>' +
+      '<div class="w12-st"><b>' + (streak || 0) + ' din</b><span>abhi ka streak</span></div>' +
+      '</div>';
+    if (best && best.sc > 0) {
+      h += '<div class="w12-st" style="margin:0 0 4px;display:flex;justify-content:space-between;align-items:center;gap:8px">' +
+        '<span style="font:800 9px/1 ui-monospace,monospace;letter-spacing:.12em;color:var(--muted)">SABSE ACCHA HAFTA</span>' +
+        '<b style="font-size:12.5px;letter-spacing:-.2px">W' + best.n + ' \u00b7 ' + w12fmt(best.m.jee) + ' \u00b7 gym ' + best.m.gym + '/7</b></div>';
+    }
+    h += '<div class="w12-hd"><span>HAFTA-WISE HISAAB</span><span>TAP = 7 DIN</span></div>';
+
+    weeks.forEach(function (x, xi) {
+      var m = x.m, prev = xi > 0 ? weeks[xi - 1].m : null;
+      var dj = prev ? (m.jee - prev.jee) : 0;
+      var cls = 'r', word = 'ZERO';
+      if (m.jee >= 300 && m.gym >= 3 && m.voice >= 4) { cls = 'g'; word = 'SHAANDAAR'; }
+      else if (m.jee >= 150 && (m.gym >= 2 || m.voice >= 3)) { cls = 'g'; word = 'ACCHA'; }
+      else if (m.act >= 3) { cls = 'y'; word = 'ADHURA'; }
+      else if (m.act > 0) { cls = 'y'; word = 'HALKA'; }
+      var bars = x.days.map(function (y) {
+        var c = y.future ? '' : (y.gym && y.jee > 0 ? 'b' : (y.gym || y.jee > 0 || y.voice ? 'a' : ''));
+        return '<i class="' + c + '" title="' + y.k + '"></i>';
+      }).join('');
+      var det = x.days.map(function (y) {
+        if (y.future) return '';
+        var bits = [];
+        bits.push(y.gym ? '<b>gym \u2713</b>' : 'gym \u2717');
+        bits.push(y.jee > 0 ? '<b>' + w12fmt(y.jee) + ' padhai</b>' : 'padhai \u2717');
+        bits.push(y.voice ? '<b>awaaz \u2713</b>' : 'awaaz \u2717');
+        return '<div>' + W12D[(y.d.getDay() + 6) % 7] + ' ' + y.d.getDate() + ' \u2014 ' + bits.join(' \u00b7 ') + '</div>';
+      }).join('');
+      h += '<div class="w12" onclick="this.classList.toggle(\'open\')">' +
+        '<div class="w12-top"><div class="w12-n">W' + x.n + '<small>' + w12short(x.start) + ' \u2013 ' + w12short(x.end) + (x.n === 12 ? ' \u00b7 abhi' : '') + '</small></div>' +
+        '<div class="w12-v ' + cls + '">' + word + '</div></div>' +
+        '<div class="w12-m"><span class="' + (m.jee ? '' : 'z') + '">\uD83D\uDCDA <b>' + w12fmt(m.jee) + '</b><span class="w12-lab">padhai</span>' +
+          (prev && m.jee !== prev.jee ? '<span class="w12-d ' + (dj > 0 ? 'up' : 'dn') + '">' + (dj > 0 ? '\u2191' : '\u2193') + w12fmt(Math.abs(dj)) + '</span>' : '') + '</span>' +
+        '<span class="' + (m.gym ? '' : 'z') + '">\uD83C\uDFCB <b>' + m.gym + '/7</b><span class="w12-lab">gym</span></span>' +
+        '<span class="' + (m.voice ? '' : 'z') + '">\uD83C\uDF99 <b>' + m.voice + '/7</b><span class="w12-lab">awaaz</span></span></div>' +
+        '<div class="w12-days">' + bars + '</div>' +
+        '<div class="w12-detail">' + (det || '<div>Is hafte ka data nahi.</div>') + '</div>' +
+        '</div>';
+    });
+    h += '<div class="w12-hint">Har hafte pe tap kar \u2014 din-wise gym \u2713 / padhai / awaaz \u2713 dikhega.</div>';
+    if (empty) h += '<div class="w12-hint" style="color:var(--muted)">Abhi data khaali hai \u2014 aaj gym ya 25 min padhai se pehla box bharega.</div>';
+    return h;
+  }
   function heatmap() {
     var cells = '', d = new Date(), today = ymd(new Date()), any = false;
     d.setDate(d.getDate() - 83);
@@ -3290,7 +3429,7 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
 
   /* ---------- focus timer (background-safe: end-time + notification) ---------- */
   var FTK = 'jeebro_ft_v1';
-  var FT = { on: false, work: true, total: 50 * 60, endAt: 0, paused: 50 * 60, done: 0, logged: 0, tick: null, tmo: null, aud: null };
+  var FT = { on: false, work: true, total: 50 * 60, endAt: 0, paused: 50 * 60, done: 0, logged: 0, lenW: 50, lenB: 10, tick: null, tmo: null, aud: null };
   function ftLoad() {
     try {
       var raw = S.getItem(FTK); if (!raw) return;
@@ -3301,13 +3440,20 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
       if (o.on && FT.endAt > 0) { FT.on = true; FT.paused = Math.max(0, FT.endAt - Date.now()); }
       else { FT.on = false; FT.paused = (o.left || FT.total) | 0; }
       FT.logged = Math.round(Number(o.logged) || 0);
+      FT.lenW = Math.round(Number(o.lw) || 50) === 25 ? 25 : 50;
+      FT.lenB = FT.lenW === 25 ? 5 : 10;
+      FT.done = (o.doneD === todayKey()) ? Math.round(Number(o.done) || 0) : 0;
+      FT.doneD = todayKey();
+      if (!o.total) FT.total = FT.lenW * 60;
     } catch (e) {}
   }
   function ftSave() {
     try {
       S.setItem(FTK, JSON.stringify({
         on: FT.on ? 1 : 0, work: FT.work, total: FT.total,
-        endAt: FT.endAt, left: FT.on ? 0 : FT.paused, logged: FT.logged || 0
+        endAt: FT.endAt, left: FT.on ? 0 : FT.paused, logged: FT.logged || 0,
+        lw: FT.lenW || 50, lb: FT.lenB || 10,
+        done: FT.done || 0, doneD: FT.doneD || todayKey()
       }));
     } catch (e) {}
   }
@@ -3384,7 +3530,8 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
   function ftInner() {
     var left = ftLeft(), p = 100 - (left / FT.total * 100);
     if (p < 0) p = 0; if (p > 100) p = 100;
-    return '<div class="ft-ring" style="--p:' + p.toFixed(1) + '"><div class="ft-time">' + ftFmt(left) + '</div><div class="ft-lbl">' + (FT.work ? 'PADHO' : 'BREAK') + '</div></div>' +
+    return '<div class="ft-len"><button id="ftL50" class="' + (FT.lenW === 50 ? 'on' : '') + '">50 + 10</button><button id="ftL25" class="' + (FT.lenW === 25 ? 'on' : '') + '">25 + 5</button></div>' +
+      '<div class="ft-ring" style="--p:' + p.toFixed(1) + '"><div class="ft-time">' + ftFmt(left) + '</div><div class="ft-lbl">' + (FT.work ? 'PADHO' : 'BREAK') + ' \u00b7 ' + FT.lenW + '/' + FT.lenB + '</div></div>' +
       '<div class="ft-btns"><button class="btn prim" id="ftGo">' + (FT.on ? 'Pause' : 'Start') + '</button>' +
       '<button class="btn" id="ftStop">Reset</button></div>' +
       '<div style="text-align:center;font-size:10.5px;color:var(--muted);margin-top:9px">' + FT.done + ' block aaj \u00b7 ' + Math.round((rec(todayKey()).jee || 0)) + ' min total</div>' +
@@ -3415,7 +3562,7 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
     var k = todayKey(), r = rec(k);
     r.jee = (r.jee || 0) + mins;
     saveDays();
-    FT.done++;
+    FT.done = (FT.doneD === todayKey() ? (FT.done || 0) : 0) + 1; FT.doneD = todayKey();
   }
   function ftComplete() {
     var wasWork = FT.work, mins = Math.round(FT.total / 60) - (FT.logged || 0);
@@ -3423,9 +3570,9 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
     FT.logged = 0;
     beep(2);
     ftNotify(wasWork ? mins + ' min poore \u2713' : 'Break khatam \u2713',
-      wasWork ? '10 min break \u2014 paani, khade ho jao, aankh band. Phir agli 50.' : 'Agla 50 min shuru karo \u2014 bas baith jao.');
+      wasWork ? (FT.lenB + ' min break \u2014 paani, khade ho jao, aankh band. Phir agla ' + FT.lenW + '.') : ('Agla ' + FT.lenW + ' min shuru karo \u2014 bas baith jao.'));
     FT.work = !FT.work;
-    FT.total = (FT.work ? 50 : 10) * 60;
+    FT.total = (FT.work ? FT.lenW : FT.lenB) * 60;
     FT.endAt = Date.now() + FT.total * 1000;
     ftSave();
   }
@@ -3446,7 +3593,7 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
       FT.on = false; ftSave(); ftRefresh(); ftStopAud(); return;
     }
     ftAskPerm(); beep(1);
-    FT.total = (FT.work ? 50 : 10) * 60;
+    FT.total = (FT.work ? FT.lenW : FT.lenB) * 60;
     var left = FT.paused > 0 && FT.paused <= FT.total ? FT.paused : FT.total;
     FT.endAt = Date.now() + left * 1000;
     FT.on = true; ftSave(); ftRefresh(); ftPlayAud();
@@ -3455,13 +3602,22 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
   }
   function ftReset() {
     ftCommit();
-    FT.on = false; FT.work = true; FT.total = 50 * 60; FT.paused = 50 * 60; FT.endAt = 0; FT.logged = 0;
+    FT.on = false; FT.work = true; FT.total = FT.lenW * 60; FT.paused = FT.lenW * 60; FT.endAt = 0; FT.logged = 0;
+    ftSave(); ftRefresh(); ftStopAud();
+  }
+  function ftSetLen(w, b) {
+    ftCommit();
+    FT.lenW = (w === 25 ? 25 : 50); FT.lenB = (FT.lenW === 25 ? 5 : 10);
+    FT.on = false; FT.work = true; FT.total = FT.lenW * 60; FT.paused = FT.lenW * 60; FT.endAt = 0; FT.logged = 0;
     ftSave(); ftRefresh(); ftStopAud();
   }
   function wireFt() {
     var g = T.querySelector('#ftGo'), s2 = T.querySelector('#ftStop');
     if (g) g.onclick = ftStart;
     if (s2) s2.onclick = ftReset;
+    var l50 = T.querySelector('#ftL50'), l25 = T.querySelector('#ftL25');
+    if (l50) l50.onclick = function () { ftSetLen(50, 10); };
+    if (l25) l25.onclick = function () { ftSetLen(25, 5); };
   }
   function ftBoot() {
     ftLoad();
@@ -3491,7 +3647,7 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
     bg.className = 'rn-bg';
     bg.innerHTML = '<div class="rn-card" id="rnCard"></div>';
     document.body.appendChild(bg);
-    RN = { bg: bg, ex: exStart || 0, set: 0, timer: null, left: 0, day: d, di: di, tg: {}, reps: {}, max: false };
+    RN = { bg: bg, ex: exStart || 0, set: 0, timer: null, left: 0, day: d, di: di, tg: {}, reps: {}, max: true };
     requestAnimationFrame(function () { bg.classList.add('on'); });
     bg.onclick = function (e) { if (e.target === bg) closeRunner(); };
     drawRunner();
@@ -3525,7 +3681,7 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
       var cellNow = parseCell(dbOf()[d.id + '_' + RN.ex + '_s' + i]);
       var isToday = setDoneToday(d.id, RN.ex, i);
       var baseW = tg.w || RN.wt || 0;
-      var label = cellNow ? (cellNow.w + '×' + cellNow.r) : (baseW ? (baseW + '×' + rp) : (rp + ' rep'));
+      var label = cellNow ? ((cellNow.w ? cellNow.w : 'BW') + '×' + cellNow.r) : (baseW ? (baseW + '×' + rp) : (rp + ' rep'));
       var cls = isToday ? ' done' : (cellNow ? ' last' : '');
       var tag = isToday ? '<span class="tag">aaj ✓</span>' : (cellNow ? '<span class="tag">pichhla</span>' : '');
       setsHtml += '<button class="rn-set' + cls + '" data-si="' + i + '"><small>S' + (i + 1) + '</small>' + label + tag + '</button>';
@@ -3533,15 +3689,14 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
     card.innerHTML =
       '<div class="rn-top"><div><div style="font-size:9px;letter-spacing:2.4px;font-weight:800;color:var(--gold)">' + esc(d.day) + ' · ' + esc(d.name) + ' · EX ' + (RN.ex + 1) + '/' + d.ex.length + '</div>' +
       '<div class="rn-name">' + esc(ex.n) + '</div><div class="rn-meta">' + esc(ex.sr) + ' · rest ' + esc(ex.rest) + ' · RIR ' + (ex.ty === 'C' || ex.ty === 'N' ? 2 : 1) + '</div></div>' +
-      (ex.vid ? '<button class="rn-vid" data-vid="' + ex.vid + '" data-nm="' + esc(ex.n) + '">&#9654;</button>' : '') +
       '<button class="rn-x" id="rnX">\u00D7</button></div>' +
       '<div class="rn-prog"><i style="width:' + pctDone + '%"></i></div>' +
       '<div class="rn-days">' + arr.map(function (x, i) {
         return '<button class="rn-d' + (i === RN.di ? ' on' : '') + '" data-di="' + i + '">' + esc(x.name.replace('UPPER', 'UP').replace('LOWER', 'LO')) + '</button>';
       }).join('') + '</div>' +
-      '<div class="rn-target">' + (tg.w
-        ? '<div class="v">' + tg.w + ' kg × ' + tg.r + '</div><div class="k">' + esc(tg.note) + '</div>'
-        : '<div class="k" style="margin:0 0 8px">PEHLI BAAR — WEIGHT DAALO</div><div style="display:flex;gap:7px"><input id="rnW" class="rn-w" type="number" inputmode="decimal" step="2.5" value="' + (RN.wt || '') + '" placeholder="jaise 10"><span style="align-self:center;font-size:12px;color:var(--muted);font-weight:800">kg × ' + tg.r + ' rep</span></div>') + '</div>' +
+      '<div class="rn-target">' + (tg.w === 0 || tg.w
+        ? '<div class="v">' + (tg.w === 0 ? 'BW' : tg.w + ' kg') + ' × ' + tg.r + '</div><div class="k">' + esc(tg.note) + '</div>'
+        : '<div class="k" style="margin:0 0 8px">PEHLI BAAR — WEIGHT DAALO</div><div style="display:flex;gap:7px"><input id="rnW" class="rn-w" type="number" inputmode="decimal" step="2.5" value="' + (RN.wt === 0 ? 0 : (RN.wt || '')) + '" placeholder="jaise 10"><span style="align-self:center;font-size:12px;color:var(--muted);font-weight:800">kg × ' + tg.r + ' rep</span></div>') + '</div>' +
       '<div class="rn-reps"><span class="k">AAJ KE REP</span>' +
         '<button class="rn-rb" id="rnRm">\u2212</button><b id="rnRv">' + rp + '</b><button class="rn-rb" id="rnRp">+</button>' +
         '<span class="h">target ' + tg.r + ' \u00b7 jo maara wahi likho</span></div>' +
@@ -3596,11 +3751,11 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
     var d = RN.day, ex = d.ex[RN.ex], tg = tgOf(RN.ex);
     var rep = repOf(RN.ex, tg) || parseSR(ex.sr).lo;
     var wi = RN.bg.querySelector('#rnW');
-    var w = tg.w || (wi ? parseFloat(wi.value) : 0);
-    if (!tg.w && wi && !w) { alert('Pehle weight daalo — jaise 10'); wi.focus(); return; }
-    if (wi && w) RN.wt = w;
-    var val = (RN.wt || w) + 'x' + rep;
-    w = RN.wt || w;
+    var typed = (wi && wi.value !== '') ? parseFloat(wi.value) : NaN;
+    var w = (tg.w === 0 || tg.w) ? tg.w : typed;
+    if (isNaN(w) || w < 0) { alert('Pehle weight daalo \u2014 jaise 25. Bodyweight ho to 0.'); if (wi) wi.focus(); return; }
+    if (wi && !isNaN(typed)) RN.wt = typed;
+    var val = w + 'x' + rep;
     try {
       if (typeof DB !== 'undefined' && typeof saveDB === 'function') {
         DB[d.id + '_' + RN.ex + '_s' + si] = val;
@@ -3676,7 +3831,9 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
             var rec2 = { src: rd.result, d: ymd().slice(0, 7), at: Date.now() };
             if (!VM.first) VM.first = rec2;
             VM.last = rec2;
-            try { put(K_VM, VM); } catch (e) { alert('Recording save nahi hui — storage bhar gaya.'); }
+            try { put(K_VM, VM); } catch (e) {
+              try { VM.first = null; put(K_VM, VM); } catch (e2) { alert('Recording save nahi hui — storage bhar gaya. Purani voice notes delete karo.'); }
+            }
             refresh();
             st.textContent = 'Save ho gayi. ' + secs + ' sec.';
             btn.textContent = '\u25CF Record'; btn.classList.add('rec');
@@ -4797,6 +4954,6 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
   });
 }
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a719996eaa88f64b',t:'MTc5ODU1NTY0MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a719996eaa88f64b',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a71f2deaadc11d39',t:'MTc5ODYxNDE1MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a71f2deaadc11d39',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
