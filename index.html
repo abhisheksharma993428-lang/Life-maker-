@@ -707,6 +707,35 @@ body.d6 .t7-hb{background:#111B29;border-color:#22304A}
 .t7-hb.on .l{color:var(--green)}
 body.d6 .t7-hb.on{background:rgba(63,169,110,.16);border-color:rgba(63,169,110,.5)}
 
+/* study to-do (padhai) */
+.st-tp{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.st-tp b{font-size:9.5px;letter-spacing:1.6px;color:var(--muted);font-weight:800}
+.st-tp span{margin-left:auto;font-size:11px;font-weight:800;color:var(--green);letter-spacing:.02em}
+.st-bar{height:5px;border-radius:99px;background:var(--line2);overflow:hidden;margin:0 0 11px}
+body.d6 .st-bar{background:#1B2637}
+.st-bar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .25s}
+.st-in{display:flex;gap:7px;margin-bottom:9px}
+.st-in input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:11px 12px;
+  font:inherit;font-size:13px;background:#FBF9F5;color:var(--ink);-webkit-appearance:none}
+.st-in input:focus{outline:2px solid var(--gold);outline-offset:-1px;background:#fff}
+body.d6 .st-in input{background:#0E1826;border-color:#2A3A52;color:#EAF0F8}
+.st-in button{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:0 16px;
+  font:inherit;font-weight:800;font-size:15px;cursor:pointer;min-width:46px}
+.st-in button:active{transform:scale(.95)}
+body.d6 .st-in button{background:linear-gradient(180deg,#D9B441,#B8912A);color:#17110A}
+.st-i{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line2);cursor:pointer}
+.st-i:last-child{border-bottom:0;padding-bottom:2px}
+.st-ck{width:21px;height:21px;border-radius:6px;border:1.6px solid var(--line);flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;font-size:12px;color:transparent;background:#fff}
+body.d6 .st-ck{background:#0E1826;border-color:#2A3A52}
+.st-i.on .st-ck{background:var(--green);border-color:var(--green);color:#fff}
+.st-tx{flex:1;min-width:0;font-size:13px;color:var(--ink);line-height:1.35;word-break:break-word}
+body.d6 .st-tx{color:#EAF0F8}
+.st-i.on .st-tx{text-decoration:line-through;color:var(--muted)}
+.st-old{font-size:8px;font-weight:800;letter-spacing:.08em;color:#B4762A;margin-left:6px;vertical-align:middle}
+.st-x{border:0;background:transparent;color:var(--muted);font-size:17px;padding:2px 6px;cursor:pointer;line-height:1}
+.st-em{font-size:11.5px;color:var(--muted);text-align:center;padding:4px 0 2px;line-height:1.5}
+
 /* heatmap */
 .hm{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
 .hm i{aspect-ratio:1;border-radius:3.5px;background:#EDE6D8;display:block}
@@ -1160,7 +1189,7 @@ body.d6 .sg-bar{background:#26344B}
 
 <div class="top">
   <div class="wrap">
-    <div class="brand"><div class="kick">JEE BRO</div><div class="ttl">ALL IN ONE<span class="bld">v7.9.13</span></div></div>
+    <div class="brand"><div class="kick">JEE BRO</div><div class="ttl">ALL IN ONE<span class="bld">v7.9.14</span></div></div>
     <div class="nav" id="nav">
       <button data-s="diet" class="on"><span class="ic">🍚</span>Diet</button>
       <button data-s="jee"><span class="ic">📚</span>JEE</button>
@@ -2586,6 +2615,9 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
     /* focus timer */
     h += '<div class="t7-h">PADHAI TIMER — 50+10 / 25+5</div><div class="t7-card" id="ftCard">' + ftInner() + '</div>';
 
+    /* padhai: study to-do list (timer ke turant neeche) */
+    h += '<div class="t7-h">PADHAI — AAJ KA LIST</div><div class="t7-card" id="stCard">' + stInner() + '</div>';
+
     /* heatmap */
     h += '<div class="t7-h">12 HAFTE — EK NAZAR MEIN</div><div class="t7-card">' + heatmap() + weeks12() + '</div>';
 
@@ -2615,6 +2647,7 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
     var fb = T.querySelector('[data-act="focus"]');
     if (fb) fb.onclick = function () { T.querySelector('#ftCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
     ok(wireHm, 'hm-wire');
+    ok(stWire, 'st-wire');
     ok(wireBk, 'bk-wire');
     ok(wireSync, 'sy-wire');
     var phb = T.querySelector('[data-act="phase"]');
@@ -2899,6 +2932,26 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
       }
     }
 
+    /* ---- padhai study list (union by id, purana kuch nahi mitta) ---- */
+    var stu = bkJson(ls['jeebro_study_v1'], []);
+    if (!(stu instanceof Array)) stu = [];
+    if (stu.length) {
+      if (mode === 'replace') {
+        try { LS.setItem('jeebro_study_v1', JSON.stringify(stu)); } catch (e) {}
+        changed = true;
+      } else {
+        var stuCur = [];
+        try { stuCur = JSON.parse(LS.getItem('jeebro_study_v1') || '[]'); } catch (e) { stuCur = []; }
+        if (!(stuCur instanceof Array)) stuCur = [];
+        var stuIds = {}, stuCh = false;
+        stuCur.forEach(function (x) { if (x && x.id) stuIds[x.id] = 1; });
+        stu.forEach(function (x) {
+          if (x && x.id && x.t && !stuIds[x.id]) { stuCur.push(x); stuIds[x.id] = 1; stuCh = true; }
+        });
+        if (stuCh) { try { LS.setItem('jeebro_study_v1', JSON.stringify(stuCur)); } catch (e) {} changed = true; }
+      }
+    }
+
     /* ---- other keys: theme, photos, history, sync cfg ---- */
     Object.keys(ls || {}).forEach(function (k) {
       if (['jeebro_log_v1', 'jeebro_score_v1', 'jeebro_days_v1', 'jeebro_wt_v1'].indexOf(k) >= 0) return;
@@ -3141,6 +3194,104 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
     'alter table public.sync enable row level security;\n' +
     'create policy "sync all" on public.sync\n' +
     '  for all to anon using (true) with check (true);';
+  /* ---------- padhai: study to-do list ---------- */
+  var K_ST = 'jeebro_study_v1';
+  function stList() {
+    var a = [];
+    try { a = JSON.parse(localStorage.getItem(K_ST) || '[]'); } catch (e) { a = []; }
+    return (a && a.length !== undefined) ? a : [];
+  }
+  function stPut(a) { try { localStorage.setItem(K_ST, JSON.stringify(a)); } catch (e) {} }
+  function stPrune() {
+    var a = stList(), t = todayKey(), now = Date.now(), out = [];
+    for (var i = 0; i < a.length; i++) {
+      var it = a[i];
+      if (!it || !it.t || !it.id) continue;
+      if (!it.done) { out.push(it); continue; }
+      if (it.d === t || (it.doneAt && now - it.doneAt < 7 * 864e5)) out.push(it);
+    }
+    if (out.length > 200) out = out.slice(out.length - 200);
+    if (out.length !== a.length) stPut(out);
+    return out;
+  }
+  function stRow(it, isOld) {
+    return '<div class="st-i' + (it.done ? ' on' : '') + '" data-st="' + it.id + '">' +
+      '<div class="st-ck">\u2713</div>' +
+      '<div class="st-tx">' + esc(it.t) + (isOld ? '<span class="st-old">PURANA</span>' : '') + '</div>' +
+      '<button class="st-x" data-stx="' + it.id + '" aria-label="delete">\u00d7</button></div>';
+  }
+  function stInner() {
+    var a = stPrune(), t = todayKey(), today = [], old = [], done = 0, i;
+    for (i = 0; i < a.length; i++) {
+      if (a[i].d === t) { today.push(a[i]); if (a[i].done) done++; }
+      else if (!a[i].done) old.push(a[i]);
+    }
+    var tot = today.length, p = tot ? Math.round(done / tot * 100) : 0;
+    var h = '<div class="st-tp"><b>AAJ KA KAAM</b><span>' + done + ' / ' + tot + '</span></div>' +
+      '<div class="st-bar"><i style="width:' + p + '%"></i></div>' +
+      '<div class="st-in"><input id="stIn" type="text" maxlength="90" autocomplete="off" ' +
+      'placeholder="kya padhna hai? (jaise: Maths ch-4)"><button id="stAdd">+</button></div>';
+    if (old.length) {
+      h += '<div class="st-tp" style="margin:10px 0 2px"><b>PURANE \u2014 ABHI TAK NAHI HUE</b></div>';
+      for (i = 0; i < old.length; i++) h += stRow(old[i], true);
+    }
+    if (today.length) {
+      for (i = 0; i < today.length; i++) h += stRow(today[i], false);
+    } else if (!old.length) {
+      h += '<div class="st-em">Aaj ka kuch add karo \u2014 chhota bhi chalega.<br>3 kaam se zyada mat rakho.</div>';
+    }
+    return h;
+  }
+  function stRefresh() {
+    var c = T && T.querySelector('#stCard'); if (!c) return;
+    c.innerHTML = stInner(); stWire();
+  }
+  function stToggle(id) {
+    var a = stPrune(), i;
+    for (i = 0; i < a.length; i++) {
+      if (a[i].id === id) {
+        a[i].done = a[i].done ? 0 : 1;
+        a[i].doneAt = a[i].done ? Date.now() : 0;
+        if (a[i].done && a[i].d !== todayKey()) a[i].d = a[i].d;
+      }
+    }
+    stPut(a); stRefresh();
+  }
+  function stDel(id) {
+    var a = stPrune(), out = [], i;
+    for (i = 0; i < a.length; i++) if (a[i].id !== id) out.push(a[i]);
+    stPut(out); stRefresh();
+  }
+  function stAdd() {
+    var c = T && T.querySelector('#stCard'); if (!c) return;
+    var inp = c.querySelector('#stIn'); if (!inp) return;
+    var v = String(inp.value || '').replace(/\s+/g, ' ').trim();
+    if (!v) { inp.focus(); return; }
+    var a = stPrune();
+    a.push({ id: 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+      t: v.slice(0, 90), d: todayKey(), done: 0, at: Date.now() });
+    stPut(a); stRefresh();
+    var ni = T.querySelector('#stIn'); if (ni) ni.focus();
+  }
+  function stWire() {
+    var c = T && T.querySelector('#stCard'); if (!c) return;
+    var add = c.querySelector('#stAdd'), inp = c.querySelector('#stIn');
+    if (add) add.onclick = function (e) { e.preventDefault(); stAdd(); };
+    if (inp) inp.onkeydown = function (e) { if (e.key === 'Enter' || e.keyCode === 13) { e.preventDefault(); stAdd(); } };
+    c.querySelectorAll('[data-st]').forEach(function (el) {
+      el.onclick = function (ev) {
+        if (ev.target && ev.target.getAttribute && ev.target.getAttribute('data-stx')) return;
+        stToggle(el.getAttribute('data-st'));
+      };
+    });
+    c.querySelectorAll('[data-stx]').forEach(function (el) {
+      el.onclick = function (ev) {
+        ev.stopPropagation(); ev.preventDefault();
+        stDel(el.getAttribute('data-stx'));
+      };
+    });
+  }
+
   /* ---------- heatmap ---------- */
   function hmDay(k) {
     var r = DAYS[k] || {};
@@ -4949,6 +5100,6 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
   });
 }
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a7227a614d852074',t:'MTc5ODY0ODc0MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a7227a614d852074',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a72a4f6aeaa2f64c',t:'MTc5ODczMDg2Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a72a4f6aeaa2f64c',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
