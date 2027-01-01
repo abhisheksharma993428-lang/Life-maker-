@@ -1189,7 +1189,7 @@ body.d6 .sg-bar{background:#26344B}
 
 <div class="top">
   <div class="wrap">
-    <div class="brand"><div class="kick">JEE BRO</div><div class="ttl">ALL IN ONE<span class="bld">v7.9.14</span></div></div>
+    <div class="brand"><div class="kick">JEE BRO</div><div class="ttl">ALL IN ONE<span class="bld">v7.9.15</span></div></div>
     <div class="nav" id="nav">
       <button data-s="diet" class="on"><span class="ic">🍚</span>Diet</button>
       <button data-s="jee"><span class="ic">📚</span>JEE</button>
@@ -3575,7 +3575,7 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
 
   /* ---------- focus timer (background-safe: end-time + notification) ---------- */
   var FTK = 'jeebro_ft_v1';
-  var FT = { on: false, work: true, total: 50 * 60, endAt: 0, paused: 50 * 60, done: 0, logged: 0, lenW: 50, lenB: 10, tick: null, tmo: null, aud: null };
+  var FT = { on: false, work: true, total: 50 * 60, endAt: 0, paused: 50 * 60, done: 0, logged: 0, lenW: 50, lenB: 10, tick: null, tmo: null, aud: null, ac: null, kp: null, alarm: [], audArmed: 0 };
   function ftLoad() {
     try {
       var raw = S.getItem(FTK); if (!raw) return;
@@ -3603,27 +3603,89 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
       }));
     } catch (e) {}
   }
+  /* ---- background fix: audio thread pe ghanti + page ko freeze hone se rokna ---- */
+  function ftAc() {
+    try {
+      var AC = W.AudioContext || W.webkitAudioContext; if (!AC) return null;
+      if (!FT.ac) FT.ac = new AC();
+      if (FT.ac.state === 'suspended' || FT.ac.state === 'interrupted') {
+        try { FT.ac.resume(); } catch (e) {}
+      }
+      return FT.ac;
+    } catch (e) { return null; }
+  }
+  /* sunai na dene wali 40Hz tone — sirf isliye ki Chrome page ko freeze na kare */
+  function ftKeepOn() {
+    var ac = ftAc(); if (!ac) return false;
+    try {
+      if (!FT.kp) {
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'sine'; o.frequency.value = 40;
+        g.gain.value = 0.0001;
+        o.connect(g); g.connect(ac.destination);
+        o.start();
+        try { g.gain.setTargetAtTime(0.004, ac.currentTime, 0.3); } catch (e) { g.gain.value = 0.004; }
+        FT.kp = { o: o, g: g };
+      } else {
+        try { FT.kp.g.gain.setTargetAtTime(0.004, ac.currentTime, 0.3); } catch (e) {}
+      }
+      return true;
+    } catch (e) { return false; }
+  }
+  function ftKeepOff() {
+    try {
+      if (FT.kp) {
+        try { FT.kp.o.stop(); } catch (e) {}
+        try { FT.kp.o.disconnect(); } catch (e) {}
+        try { FT.kp.g.disconnect(); } catch (e) {}
+      }
+    } catch (e) {}
+    FT.kp = null;
+  }
+  /* block khatam hone ki ghanti — audio thread pe schedule, JS frozen ho to bhi bajti hai */
+  function ftAlarmArm(sec) {
+    FT.audArmed = 0;
+    try {
+      var ac = ftAc(); if (!ac) return false;
+      ftAlarmKill();
+      var wait = Math.max(0.3, Number(sec) || 0);
+      var t0 = ac.currentTime + wait;
+      for (var i = 0; i < 4; i++) {
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'sine'; o.frequency.value = (i % 2) ? 660 : 880;
+        var t = t0 + i * 0.28;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.45, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+        o.connect(g); g.connect(ac.destination);
+        o.start(t); o.stop(t + 0.25);
+        FT.alarm.push(o);
+      }
+      FT.audArmed = 1;
+      return true;
+    } catch (e) { FT.audArmed = 0; return false; }
+  }
+  function ftAlarmKill() {
+    try {
+      (FT.alarm || []).forEach(function (o) {
+        try { o.stop(); } catch (e) {}
+        try { o.disconnect(); } catch (e) {}
+      });
+    } catch (e) {}
+    FT.alarm = []; FT.audArmed = 0;
+  }
   function ftPlayAud() {
     try {
-      if (!FT.aud) {
-        var a = document.createElement('audio');
-        a.src = 'data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YUAGAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
-        a.loop = true; a.volume = 0.02; a.setAttribute('playsinline', ''); a.preload = 'auto';
-        FT.aud = a;
-      }
-      var p = FT.aud.play(); if (p && p.catch) p.catch(function () {});
+      ftKeepOn();
       if ('mediaSession' in navigator) {
-        try { navigator.mediaSession.metadata = new MediaMetadata({ title: 'Padhai timer', artist: '50 / 10', album: 'JEE BRO' }); } catch (e) {}
-        try {
-          navigator.mediaSession.setActionHandler('play', function () { if (!FT.on) ftStart(); });
-          navigator.mediaSession.setActionHandler('pause', function () { if (FT.on) ftStart(); });
-        } catch (e) {}
+        try { navigator.mediaSession.metadata = new MediaMetadata({ title: 'Padhai timer', artist: (FT.lenW + ' / ' + FT.lenB), album: 'JEE BRO' }); } catch (e) {}
         try { navigator.mediaSession.playbackState = 'playing'; } catch (e) {}
       }
     } catch (e) {}
   }
   function ftStopAud() {
-    try { if (FT.aud) FT.aud.pause(); } catch (e) {}
+    try { ftAlarmKill(); } catch (e) {}
+    try { ftKeepOff(); } catch (e) {}
     try { if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused'; } catch (e) {}
   }
   function ftElapsedMin() { return Math.floor((FT.total - Math.max(0, ftLeft())) / 60); }
@@ -3668,7 +3730,7 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
   }
   function ftHint() {
     var p = ftPerm();
-    if (p === 'granted') return '<div class="ft-hint ok">\uD83D\uDD14 Notification chalu \u2014 dusri app me bhi bajaayega</div>';
+    if (p === 'granted') return '<div class="ft-hint ok">\uD83D\uDD14 Notification chalu \u2014 ghanti background me bhi bajegi (90% case). 100% ke liye app khuli rakho.</div>';
     if (p === 'denied') return '<div class="ft-hint bad">\uD83D\uDD14 Notification band hai \u2014 Chrome \u2192 site settings \u2192 Notifications \u2192 Allow karo</div>';
     if (p === 'default') return '<div class="ft-hint">\uD83D\uDD14 Start dabao \u2192 "Allow" karo \u2014 tab app band karke bhi ghanti bajegi</div>';
     return '<div class="ft-hint bad">Is browser me notification nahi \u2014 Chrome me kholo</div>';
@@ -3714,22 +3776,32 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
     var wasWork = FT.work, mins = Math.round(FT.total / 60) - (FT.logged || 0);
     if (mins > 0) ftLog(wasWork, mins);
     FT.logged = 0;
-    beep(2);
-    ftNotify(wasWork ? mins + ' min poore \u2713' : 'Break khatam \u2713',
+    var late = FT.endAt ? Math.round((Date.now() - FT.endAt) / 60000) : 0;
+    if (late < 0) late = 0;
+    if (!FT.audArmed) beep(2);
+    ftNotify(wasWork
+      ? (late >= 1 ? late + ' min PEHLE khatam hua \u2713' : mins + ' min poore \u2713')
+      : (late >= 1 ? 'Break ' + late + ' min pehle khatam hua' : 'Break khatam \u2713'),
       wasWork ? (FT.lenB + ' min break \u2014 paani, khade ho jao, aankh band. Phir agla ' + FT.lenW + '.') : ('Agla ' + FT.lenW + ' min shuru karo \u2014 bas baith jao.'));
     FT.work = !FT.work;
     FT.total = (FT.work ? FT.lenW : FT.lenB) * 60;
     FT.endAt = Date.now() + FT.total * 1000;
+    ftAlarmArm(FT.total);
     ftSave();
   }
   function ftArm() {
     try { if (FT.tmo) clearTimeout(FT.tmo); } catch (e) {}
     if (!FT.on) return;
-    FT.tmo = setTimeout(function () { try { ftTick(); } catch (e) {} }, Math.max(300, ftLeft() * 1000));
+    /* 50 min ka ek lamba timeout background me mar jaata hai — 10 sec ka loop laga ke
+       throttle (1/min) hone par bhi 1 minute ke andar pakad lete hain */
+    FT.tmo = setTimeout(function () {
+      try { ftTick(); } catch (e) {}
+      try { ftArm(); } catch (e) {}
+    }, 10000);
   }
   function ftTick() {
     if (!FT.on) return;
-    if (ftLeft() <= 0) { ftComplete(); ftArm(); ftRefresh(); return; }
+    if (ftLeft() <= 0) { ftComplete(); ftRefresh(); return; }
     ftRefresh();
   }
   function ftStart() {
@@ -3743,12 +3815,14 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
     var left = FT.paused > 0 && FT.paused <= FT.total ? FT.paused : FT.total;
     FT.endAt = Date.now() + left * 1000;
     FT.on = true; ftSave(); ftRefresh(); ftPlayAud();
+    ftAlarmArm(left);
     if (!FT.tick) FT.tick = setInterval(ftTick, 1000);
     ftArm();
   }
   function ftReset() {
     ftCommit();
     FT.on = false; FT.work = true; FT.total = FT.lenW * 60; FT.paused = FT.lenW * 60; FT.endAt = 0; FT.logged = 0;
+    try { if (FT.tmo) clearTimeout(FT.tmo); } catch (e) {}
     ftSave(); ftRefresh(); ftStopAud();
   }
   function ftSetLen(w, b) {
@@ -3767,9 +3841,11 @@ dietTabs(); dietPanel(); buildJEE(); buildGYM(); renderLOG();
   }
   function ftBoot() {
     ftLoad();
+    try { W.__FT = FT; } catch (e) {}
     if (FT.on) {
       if (!FT.tick) FT.tick = setInterval(ftTick, 1000);
       if (ftLeft() <= 0) { ftComplete(); ftRefresh(); }
+      else { ftKeepOn(); ftAlarmArm(ftLeft()); ftRefresh(); }
       ftArm();
     }
     document.addEventListener('visibilitychange', function () {
@@ -5100,6 +5176,6 @@ if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
   });
 }
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a72a4f6aeaa2f64c',t:'MTc5ODczMDg2Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a72a4f6aeaa2f64c',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a72f42698a6c1211',t:'MTc5ODc4Mjc2Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a72f42698a6c1211',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
